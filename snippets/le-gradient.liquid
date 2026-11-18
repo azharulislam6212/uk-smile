@@ -1,0 +1,37 @@
+{%- comment -%}
+  Outputs Limited Edition colour custom properties from a limited_edition_config metaobject,
+  for use inside a style="" attribute.
+
+  Fields: swatch_color_start (light), swatch_color_mid (optional), swatch_color_end (dark).
+    --le-c0  very light tint of start (banner left edge)
+    --le-c1  start
+    --le-c2  mid (defaults to a 50/50 mix of start and end)
+    --le-c3  end (also used as the banner text / badge text colour)
+
+  The gradient shapes (vertical swatch, horizontal banner) live in assets/limited-edition.css.
+  Outputs nothing when no colour is set.
+
+  Usage: style="{% render 'le-gradient', config: le_config %}"
+{%- endcomment -%}
+{%- liquid
+  # Normalise colour objects to hex strings for color_mix
+  # Keys: swatch_color_* | swatch_colour_*
+  assign le_g_start = config.swatch_color_start.value | default: config.swatch_colour_start.value | append: '' | strip
+  assign le_g_mid = config.swatch_color_mid.value | default: config.swatch_colour_mid.value | append: '' | strip
+  assign le_g_end = config.swatch_color_end.value | default: config.swatch_colour_end.value | append: '' | strip
+
+  if le_g_start == blank
+    assign le_g_start = le_g_end
+  endif
+  if le_g_end == blank
+    assign le_g_end = le_g_start
+  endif
+
+  if le_g_start != blank
+    if le_g_mid == blank
+      assign le_g_mid = le_g_start | color_mix: le_g_end, 50
+    endif
+    assign le_g_tint = le_g_start | color_mix: '#ffffff', 35
+    echo '--le-c0: ' | append: le_g_tint | append: '; --le-c1: ' | append: le_g_start | append: '; --le-c2: ' | append: le_g_mid | append: '; --le-c3: ' | append: le_g_end | append: ';'
+  endif
+-%}

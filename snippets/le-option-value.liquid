@@ -1,0 +1,41 @@
+{%- comment -%}
+  Limited Edition option value state, used by the variant pickers.
+  Outputs a token string (capture it):
+    'v' -> value should be visible
+    'a' -> value belongs to the active (dedicated) Limited Edition variant
+
+  Rules:
+    - No LE variants on the product: always visible (original behaviour).
+    - Standard page: hide values that exist ONLY on Limited Edition variants.
+    - Dedicated page (le_mode): show ONLY values of the active LE variant(s).
+
+  Accepts: product, index (option index, 0-based), value (string),
+           all_ids, active_ids (comma-wrapped id lists from le-resolve), le_mode
+{%- endcomment -%}
+{%- liquid
+  if all_ids == blank or all_ids == ','
+    echo 'v'
+  else
+    assign le_o_regular = false
+    assign le_o_active = false
+    for le_o_variant in product.variants
+      if le_o_variant.options[index] == value
+        assign le_o_token = ',' | append: le_o_variant.id | append: ','
+        if active_ids contains le_o_token
+          assign le_o_active = true
+        endif
+        unless all_ids contains le_o_token
+          assign le_o_regular = true
+        endunless
+      endif
+    endfor
+
+    if le_mode
+      if le_o_active
+        echo 'va'
+      endif
+    elsif le_o_regular
+      echo 'v'
+    endif
+  endif
+-%}

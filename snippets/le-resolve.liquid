@@ -1,0 +1,96 @@
+{%- comment -%}
+  Limited Edition resolver (SKU matching).
+
+  Reads the product metafield `custom.limited_edition`
+  (list of `limited_edition_config` metaobject references) and matches each
+  enabled config's `skus` list against the product's variant SKUs
+  (case-insensitive, trimmed). No SKU or colour is hardcoded.
+
+  Outputs a single pipe-separated string (capture it):
+    <active_handle>|<all_le_ids>|<active_le_ids>|<all_le_flag>
+
+    active_handle  Config handle for the dedicated experience. Set when:
+                   - the URL selects a Limited Edition variant (?variant=<id>), or
+                   - every variant of the product is a Limited Edition variant
+                     (a separate dedicated product) -> uses the default variant.
+    all_le_ids     Comma-wrapped ids of every Limited Edition variant, e.g. ",123,456,"
+    active_le_ids  Comma-wrapped ids of the active config's variants only.
+    all_le_flag    '1' when the product has no regular (non-LE) variants, else '0'.
+
+  Usage:
+    {%- capture le_state -%}{%- render 'le-resolve', product: product -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign le_r_active = ''
+  assign le_r_ids = ','
+  assign le_r_active_ids = ','
+  assign le_r_map = ''
+
+  for le_r_cfg in product.metafields.custom.limited_edition.value
+    # Keys: enabled | enable_limited_edition, skus | limited_edition_skus
+    unless le_r_cfg.enabled.value == true or le_r_cfg.enable_limited_edition.value == true
+      continue
+    endunless
+
+    assign le_r_skus = le_r_cfg.skus.value | default: le_r_cfg.limited_edition_skus.value
+    assign le_r_cfg_ids = ','
+    for le_r_sku in le_r_skus
+      assign le_r_target = le_r_sku | strip | upcase
+      if le_r_target == blank
+        continue
+      endif
+      for le_r_variant in product.variants
+        assign le_r_vsku = le_r_variant.sku | strip | upcase
+        if le_r_vsku == le_r_target
+          assign le_r_token = ',' | append: le_r_variant.id | append: ','
+          unless le_r_ids contains le_r_token
+            assign le_r_ids = le_r_ids | append: le_r_variant.id | append: ','
+          endunless
+          unless le_r_cfg_ids contains le_r_token
+            assign le_r_cfg_ids = le_r_cfg_ids | append: le_r_variant.id | append: ','
+          endunless
+        endif
+      endfor
+    endfor
+
+    if le_r_cfg_ids != ','
+      assign le_r_map = le_r_map | append: le_r_cfg.system.handle | append: '=' | append: le_r_cfg_ids | append: ';'
+    endif
+  endfor
+
+  # Does the product have any regular (non-LE) variant?
+  assign le_r_all_le = '0'
+  if le_r_ids != ','
+    assign le_r_all_le = '1'
+    for le_r_variant in product.variants
+      assign le_r_token = ',' | append: le_r_variant.id | append: ','
+      unless le_r_ids contains le_r_token
+        assign le_r_all_le = '0'
+        break
+      endunless
+    endfor
+  endif
+
+  # Which variant decides the dedicated experience?
+  assign le_r_selected_id = ''
+  if product.selected_variant
+    assign le_r_selected_id = product.selected_variant.id
+  elsif le_r_all_le == '1'
+    assign le_r_selected_id = product.selected_or_first_available_variant.id
+  endif
+
+  if le_r_selected_id != blank
+    assign le_r_selected_token = ',' | append: le_r_selected_id | append: ','
+    assign le_r_entries = le_r_map | split: ';'
+    for le_r_entry in le_r_entries
+      assign le_r_entry_ids = le_r_entry | split: '=' | last
+      if le_r_entry_ids contains le_r_selected_token
+        assign le_r_active = le_r_entry | split: '=' | first
+        assign le_r_active_ids = le_r_entry_ids
+        break
+      endif
+    endfor
+  endif
+
+  echo le_r_active | append: '|' | append: le_r_ids | append: '|' | append: le_r_active_ids | append: '|' | append: le_r_all_le
+-%}

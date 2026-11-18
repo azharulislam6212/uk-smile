@@ -1,0 +1,90 @@
+{%- comment -%}
+  Limited Edition banner. One component, two uses:
+
+    style: 'promo'     -> Standard product page. Hidden until its swatch circle is
+                          clicked; the whole banner links to the config's Redirect URL
+                          (the dedicated Limited Edition product page).
+    style: 'dedicated' -> Dedicated Limited Edition page. Shown in place of the colour
+                          swatches (not a link).
+
+  Content from the limited_edition_config metaobject:
+    banner_heading (falls back to hyperlink_text), badge_text, badge_bg_color,
+    badge_text_color, background_image, background_image_mobile, swatch colours.
+
+  Accepts:
+    config   {Metaobject}
+    style    {String} 'promo' | 'dedicated'
+    href     {String} redirect URL (promo only)
+    id       {String} element id (promo only, targeted by the swatch)
+    hidden   {Boolean} render hidden (promo only)
+{%- endcomment -%}
+{%- liquid
+  capture le_b_vars
+    render 'le-gradient', config: config
+  endcapture
+  assign le_b_vars = le_b_vars | strip
+
+  assign le_b_bg = config.background_image.value
+  assign le_b_bg_mobile = config.background_image_mobile.value | default: le_b_bg
+  # Keys: banner_heading | banner_text, then hyperlink_text. A typed arrow is removed (the theme adds its own).
+  assign le_b_text = config.banner_heading.value | default: config.banner_text.value | default: config.hyperlink_text.value | remove: '→' | strip
+  # Keys: badge_bg_color | badge_background_colour, badge_text_color | badge_text_colour
+  assign le_b_badge_bg = config.badge_bg_color.value | default: config.badge_background_colour.value
+  assign le_b_badge_color = config.badge_text_color.value | default: config.badge_text_colour.value
+
+  assign le_b_tag = 'div'
+  if style == 'promo'
+    assign le_b_tag = 'a'
+  endif
+-%}
+
+<{{ le_b_tag }}
+  class="le-banner le-banner--{{ style }}"
+  {% if id != blank %}id="{{ id }}"{% endif %}
+  {% if style == 'promo' %}href="{{ href }}" data-le-banner{% endif %}
+  {% if hidden %}hidden{% endif %}
+  style="{{ le_b_vars }}"
+>
+  {%- if le_b_bg != blank -%}
+    <span class="le-banner__media" aria-hidden="true">
+      <picture>
+        {%- if le_b_bg_mobile != le_b_bg -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ le_b_bg_mobile | image_url: width: 750 }} 750w, {{ le_b_bg_mobile | image_url: width: 1100 }} 1100w"
+            sizes="100vw"
+          >
+        {%- endif -%}
+        {{
+          le_b_bg
+          | image_url: width: 1400
+          | image_tag:
+            widths: '480, 700, 960, 1240, 1400',
+            sizes: '(min-width: 990px) 640px, 100vw',
+            loading: 'lazy',
+            alt: '',
+            class: 'le-banner__img'
+        }}
+      </picture>
+    </span>
+  {%- endif -%}
+
+  {%- if config.badge_text.value != blank -%}
+    <span
+      class="le-banner__badge"
+      style="{% if le_b_badge_bg != blank %}--le-badge-bg: {{ le_b_badge_bg }};{% endif %}{% if le_b_badge_color != blank %}--le-badge-color: {{ le_b_badge_color }};{% endif %}"
+    >
+      {{- config.badge_text.value | escape -}}
+    </span>
+  {%- endif -%}
+
+  <span class="le-banner__content">
+    <span class="le-banner__swatch" aria-hidden="true"></span>
+    {%- if le_b_text != blank -%}
+      <span class="le-banner__text">
+        {{- le_b_text | escape -}}
+        {%- if style == 'promo' %} <span aria-hidden="true">&rarr;</span>{%- endif -%}
+      </span>
+    {%- endif -%}
+  </span>
+</{{ le_b_tag }}>

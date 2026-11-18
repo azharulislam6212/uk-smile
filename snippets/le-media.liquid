@@ -1,0 +1,76 @@
+{%- comment -%}
+  Renders a metaobject file reference (image, animated GIF or video) for Limited Edition elements.
+
+  Accepts:
+    media      {MediaImage|Video} - file reference value
+    width      {Number} - display width for responsive images (default 600)
+    sizes      {String} - sizes attribute (optional)
+    class      {String} - CSS class (optional)
+    lazy       {Boolean} - lazy-load (default true)
+
+  - Videos: muted, looped, inline; preload="none" so nothing downloads until JS plays it.
+  - GIFs: served at original size so the animation is kept.
+{%- endcomment -%}
+{%- liquid
+  assign le_m_width = width | default: 600
+  assign le_m_loading = 'lazy'
+  if lazy == false
+    assign le_m_loading = 'eager'
+  endif
+-%}
+{%- if media != blank -%}
+  {%- if media.media_type == 'video' -%}
+    <div class="le-video{% if class != blank %} {{ class }}{% endif %}">
+      {{
+        media
+        | video_tag:
+          image_size: '800x',
+          autoplay: false,
+          loop: true,
+          muted: true,
+          playsinline: true,
+          controls: false,
+          preload: 'none'
+      }}
+    </div>
+  {%- elsif media.media_type == 'image' or media.preview_image != blank -%}
+    {%- liquid
+      assign le_m_image = media
+      if media.media_type != 'image'
+        assign le_m_image = media.preview_image
+      endif
+      assign le_m_src = le_m_image.src | default: le_m_image.preview_image.src | downcase
+    -%}
+    {%- if le_m_src contains '.gif' -%}
+      <img
+        src="{{ le_m_image | image_url }}"
+        alt="{{ le_m_image.alt | escape }}"
+        width="{{ le_m_image.width }}"
+        height="{{ le_m_image.height }}"
+        loading="{{ le_m_loading }}"
+        decoding="async"
+        {% if class != blank %}class="{{ class }}"{% endif %}
+      >
+    {%- else -%}
+      {%- liquid
+        assign le_m_w2 = le_m_width | times: 2
+        assign le_m_widths = le_m_width | append: ',' | append: le_m_w2
+        assign le_m_url_width = le_m_w2
+        if sizes != blank
+          assign le_m_widths = '375, 550, 750, 1100, 1500, 1780, 2000'
+          assign le_m_url_width = 2000
+        endif
+      -%}
+      {{
+        le_m_image
+        | image_url: width: le_m_url_width
+        | image_tag:
+          loading: le_m_loading,
+          widths: le_m_widths,
+          sizes: sizes,
+          class: class,
+          alt: le_m_image.alt
+      }}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

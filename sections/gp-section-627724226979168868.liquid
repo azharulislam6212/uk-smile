@@ -120,7 +120,7 @@
             target=_self
           ></a>
         <a
-          data-id="g0J3kBw6ji" dataId="g0J3kBw6ji" data-state="idle" aria-label="<p>Get Your Water Flosser Pro</p>"
+          data-id="g0J3kBw6ji" dataId="g0J3kBw6ji" data-state="idle" aria-label="Get Your Water Flosser Pro"
           
           href="#g6H7y7IspR" target="_self"
           style="--w:308px;--w-tablet:308px;--w-mobile:100%;--h:48px;--h-tablet:48px;--h-mobile:48px;--pl:24px;--pr:24px;--pt:12px;--pb:12px;--pl-mobile:24px;--pr-mobile:24px;--pt-mobile:12px;--pb-mobile:12px;--bblr:999999px;--bbrr:999999px;--btlr:999999px;--btrr:999999px;--hvr-bblr:999999px;--hvr-bbrr:999999px;--hvr-btlr:999999px;--hvr-btrr:999999px;--shadow:none;--hvr-bg:#69A3EF;--bg:#649CE5;--c:var(--g-c-text-3, text-3);--fs:normal;--ff:var(--g-font-body, body);--weight:700;--size:16px;--size-tablet:16px;--size-mobile:14px;--lh:130%;--lh-tablet:150%;--lh-mobile:150%;--ls:normal"
@@ -149,7 +149,7 @@
         
         </a>
       </div>
-      <script {% if section.settings.section_preload == "false" %}class="gps-link" delay {% else %}src{% endif %}="https://assets.gemcommerce.com/assets-v2/gp-button-v7-5.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+      {%- unless gp_script_gp_button_v7_5_js -%}{%- assign gp_script_gp_button_v7_5_js = true -%}<script {% if section.settings.section_preload == "false" %}class="gps-link" delay {% else %}src{% endif %}="https://assets.gemcommerce.com/assets-v2/gp-button-v7-5.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>{%- endunless -%}
     </gp-button>
   
     </div>

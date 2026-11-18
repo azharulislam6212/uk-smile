@@ -465,6 +465,29 @@
     },
     "content_for_index": [],
     "blocks": {
+      "11356494674496455976": {
+        "type": "shopify:\/\/apps\/froonze-loyalty-wishlist\/blocks\/loyalty\/3c495b68-652c-468d-a0ef-5bad6935d104",
+        "disabled": false,
+        "settings": {}
+      },
+      "12046557757412368804": {
+        "type": "shopify:\/\/apps\/froonze-loyalty-wishlist\/blocks\/customer_account_page\/3c495b68-652c-468d-a0ef-5bad6935d104",
+        "disabled": false,
+        "settings": {
+          "style": "light",
+          "dropdownMenu": "slider",
+          "mobile_nav_offset_top": 0,
+          "shadow": true,
+          "border_radius": 4,
+          "background_color": "#ffffff",
+          "text_color": "#202202",
+          "primary_color": "#202202",
+          "btn_text_color": "#ffffff",
+          "max_width": 1200,
+          "custom_css": "",
+          "account_page": "account"
+        }
+      },
       "14060646107696862457": {
         "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/judgeme_core\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
@@ -477,6 +500,11 @@
       },
       "16936614187718193802": {
         "type": "shopify:\/\/apps\/multifeeds\/blocks\/app_embed\/f3e7ca1d-2d5a-45a7-97dd-2fd45843acef",
+        "disabled": false,
+        "settings": {}
+      },
+      "1744161739547163668": {
+        "type": "shopify:\/\/apps\/hextom-timer-bar\/blocks\/ctb-embeded-block\/f7b88b6e-2e87-46bc-87a9-3e3638a24fa9",
         "disabled": false,
         "settings": {}
       },
@@ -520,6 +548,16 @@
           "themeId": "{{theme.id}}"
         }
       },
+      "6174324309569838175": {
+        "type": "shopify:\/\/apps\/smile-io\/blocks\/smile-shopify-app\/2fae4e25-1841-4ea2-bc02-bd548478c4f6",
+        "disabled": true,
+        "settings": {}
+      },
+      "6432308272328366261": {
+        "type": "shopify:\/\/apps\/a-d-scheduled-gift-cards\/blocks\/recipient-form-embed\/2772172a-70cf-45eb-bc9a-1e0e290d80ce",
+        "disabled": false,
+        "settings": {}
+      },
       "6478312753674380289": {
         "type": "shopify:\/\/apps\/gempages-cro\/blocks\/embed-gp-script-head\/20b379d4-1b20-474c-a6ca-665c331919f3",
         "disabled": false,
@@ -535,41 +573,8 @@
         "disabled": false,
         "settings": {}
       },
-      "1744161739547163668": {
-        "type": "shopify:\/\/apps\/hextom-timer-bar\/blocks\/ctb-embeded-block\/f7b88b6e-2e87-46bc-87a9-3e3638a24fa9",
-        "disabled": false,
-        "settings": {}
-      },
-      "6432308272328366261": {
-        "type": "shopify:\/\/apps\/a-d-scheduled-gift-cards\/blocks\/recipient-form-embed\/2772172a-70cf-45eb-bc9a-1e0e290d80ce",
-        "disabled": false,
-        "settings": {}
-      },
-      "6174324309569838175": {
-        "type": "shopify:\/\/apps\/smile-io\/blocks\/smile-shopify-app\/2fae4e25-1841-4ea2-bc02-bd548478c4f6",
-        "disabled": true,
-        "settings": {}
-      },
-      "12046557757412368804": {
-        "type": "shopify:\/\/apps\/froonze-loyalty-wishlist\/blocks\/customer_account_page\/3c495b68-652c-468d-a0ef-5bad6935d104",
-        "disabled": false,
-        "settings": {
-          "style": "light",
-          "dropdownMenu": "slider",
-          "mobile_nav_offset_top": 0,
-          "shadow": true,
-          "border_radius": 4,
-          "background_color": "#ffffff",
-          "text_color": "#202202",
-          "primary_color": "#202202",
-          "btn_text_color": "#ffffff",
-          "max_width": 1200,
-          "custom_css": "",
-          "account_page": "account"
-        }
-      },
-      "11356494674496455976": {
-        "type": "shopify:\/\/apps\/froonze-loyalty-wishlist\/blocks\/loyalty\/3c495b68-652c-468d-a0ef-5bad6935d104",
+      "yoast-seo-metatags": {
+        "type": "shopify:\/\/apps\/yoast-seo-seo-for-everyone\/blocks\/metatags\/7c777011-bc88-4743-a24e-64336e1e5b46",
         "disabled": false,
         "settings": {}
       },
@@ -581,8 +586,8 @@
           "add_button_text_color": "#ffffff",
           "remove_button_color": "#333333",
           "remove_button_text_color": "#ffffff",
-          "placement": "floating_botttom_left",
-          "product_css_selector": "",
+          "placement": "below_add_to_cart",
+          "product_css_selector": ".product-form__buttons > .product-form__submit",
           "button_style": "icon",
           "border_radius": 36,
           "shadow": true,
@@ -590,7 +595,7 @@
           "offset_bottom": 0,
           "offset_left": 0,
           "offset_right": 0,
-          "collections_wishlist_button": "overlay-hover",
+          "collections_wishlist_button": "none",
           "collection_button_border_radius": 50,
           "floating_link_placement": "none",
           "floating_link_vertical_offset": 0,
@@ -598,10 +603,18 @@
           "floating_link_border_radius": 4,
           "navigation_link": false,
           "navigation_link_css_selector": "",
-          "custom_css": ""
+          "custom_css": ".product-form__buttons:has(> .frcp-wishlist-wrapper) {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px;\n  gap: 12px;\n  align-items: start;\n}\n\n.product-form__buttons > .product-form__submit {\n  margin-bottom: 0;\n}\n\n.product-form__buttons > .frcp-wishlist-wrapper {\n  position: static !important;\n  width: 48px !important;\n  max-width: 48px !important;\n  margin: 0 !important;\n}\n\n.product-form__buttons .frcp-wishlist-product-btn {\n  display: flex !important;\n  align-items: center;\n  justify-content: center;\n  width: 48px !important;\n  min-width: 48px !important;\n  min-height: 48px;\n  padding: 0 !important;\n  box-shadow: none !important;\n}\n\n.product-form__buttons > .shopify-payment-button {\n  grid-column: 1 \/ -1;\n}"
         }
       }
     }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ".image-blk {animation: none !important; transform: none !important;}",
+      "@media (min-width: 768px) {.hero_banner_section {position: relative; overflow: visible; } .custom-container, .custom-row, .custom-col {position: static; } .image-blk {position: absolute !important; inset: auto auto -45px 60% !important; width: 55% !important; } .image-blk img {width: 85% !important; max-width: none !important; }}",
+      "@media (max-width: 767px) {.image-blk {position: relative !important; inset: auto !important; width: 90% !important; margin: 20px auto 0 !important; }}",
+      ".hero_banner_section .heading,.hero_banner_section .content p {color: #fff !important;}"
+    ]
   },
   "presets": {
     "Default": {

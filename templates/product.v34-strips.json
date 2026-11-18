@@ -28,7 +28,7 @@
           "type": "methods",
           "settings": {
             "clearpay_img": "shopify:\/\/shop_images\/CP_logo.png",
-            "clearpay_text": "Or 4 interest-free payments of £8.75  with",
+            "clearpay_text": "Or 4 interest-free payments of  £4.25   with",
             "klarna_img": "shopify:\/\/shop_images\/klarna.png",
             "klarna_text": "Or pay later, get it tomorrow with"
           }
@@ -37,7 +37,7 @@
           "type": "custom_tags",
           "settings": {
             "tag_icon_1": "shopify:\/\/shop_images\/Untitled_design_88.png",
-            "first_tag": "OUR BIGGEST SALE YET | FREE UK NEXT DAY DELIVERY | NO MINIMUM SPEND",
+            "first_tag": "OUR BIGGEST SALE YET | FREE UK DELIVERY after 25th Nov | NO MINIMUM SPEND",
             "second_tag": ""
           }
         },
@@ -83,7 +83,9 @@
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "dropdown"
+            "picker_type": "dropdown",
+            "le_show_swatch": true,
+            "le_dedicated_banner": true
           }
         },
         "quantity_selector_mqjgTz": {
@@ -141,7 +143,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "<p>\"Really impressed with these strips! They're so easy to apply, and my smile looked noticeably brighter after using them. Love the fresh mint taste too!\"<\/p>",
+            "heading": "<p>\"Really impressed with these strips! They're so easy to apply, and my smile looked noticeably brighter after using them. \"<\/p>",
             "heading_size": "h2"
           }
         },

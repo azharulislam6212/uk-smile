@@ -1,3 +1,7 @@
+{%- comment -%}
+This file has been modified by the Yoast SEO for Shopify app.
+You can learn more about this (and learn how to cleanly revert these changes) at https://yoa.st/removing-theme-changes.
+{%- endcomment -%}
 <section id="MainProduct-{{ section.id }}" class="page-width section-{{ section.id }}-padding" data-section="{{ section.id }}">
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
@@ -31,7 +35,87 @@
     <link id="ModelViewerOverride" rel="stylesheet" href="{{ 'component-model-viewer-ui.css' | asset_url }}" media="print" onload="this.media='all'">
   {%- endif -%}
 
-  <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.gallery_layout }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+  {%- comment -%} Limited Edition: resolve SKU-matched config (see snippets/le-resolve.liquid) {%- endcomment -%}
+  {%- liquid
+    capture le_state
+      render 'le-resolve', product: product
+    endcapture
+    assign le_state = le_state | strip | split: '|'
+    assign le_active_handle = le_state[0]
+    assign le_variant_ids = le_state[1] | default: ','
+    assign le_active_ids = le_state[2] | default: ','
+    assign le_all_le = false
+    if le_state[3] == '1'
+      assign le_all_le = true
+    endif
+
+    assign le_config = nil
+    if le_active_handle != blank
+      for le_cfg in product.metafields.custom.limited_edition.value
+        if le_cfg.system.handle == le_active_handle
+          assign le_config = le_cfg
+          break
+        endif
+      endfor
+    endif
+
+    # le_mode = dedicated Limited Edition experience
+    assign le_mode = false
+    if le_config != nil
+      assign le_mode = true
+    endif
+
+    # Standard page: if the default variant is a Limited Edition one, fall back
+    # to the first (available) regular variant so the LE colour is never preselected.
+    assign le_picker_variant = product.selected_or_first_available_variant
+    assign le_resync = false
+    if le_mode == false and le_variant_ids != ','
+      assign le_current_token = ',' | append: le_picker_variant.id | append: ','
+      if le_variant_ids contains le_current_token
+        assign le_fallback = nil
+        for le_v in product.variants
+          assign le_v_token = ',' | append: le_v.id | append: ','
+          unless le_variant_ids contains le_v_token
+            if le_fallback == nil
+              assign le_fallback = le_v
+            endif
+            if le_v.available
+              assign le_fallback = le_v
+              break
+            endif
+          endunless
+        endfor
+        if le_fallback != nil
+          assign le_picker_variant = le_fallback
+          assign le_resync = true
+        endif
+      endif
+    endif
+
+    # Display Mode (product metafield custom.limited_edition_display_mode), applies to every LE on this product:
+    #   both (default) = circle opens banner, banner links to URL
+    #   swatch         = circle only, circle links to URL
+    #   banner         = banner only (always visible), banner links to URL
+    assign le_display_mode = product.metafields.custom.limited_edition_display_mode.value | default: 'both' | strip | downcase
+    unless le_display_mode == 'swatch' or le_display_mode == 'banner'
+      assign le_display_mode = 'both'
+    endunless
+
+    # Dedicated experience: optional title suffix from the metaobject
+    assign le_title = product.title
+    if le_mode and le_config.title_suffix.value != blank
+      assign le_title = product.title | append: ' - ' | append: le_config.title_suffix.value
+    endif
+  -%}
+  {%- comment -%} Diagnostics (view page source, search "LE status"): no SKUs or content are printed {%- endcomment -%}
+  <!-- LE status: metafield custom.limited_edition type={{ product.metafields.custom.limited_edition.type | default: 'MISSING' }}, entries={{ product.metafields.custom.limited_edition.value | size }}, matched LE variants={{ le_variant_ids | remove_first: ',' | split: ',' | size }}, display mode={{ le_display_mode }}, dedicated mode={{ le_mode }} -->
+
+  {%- if le_variant_ids != ',' -%}
+    {{ 'limited-edition.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'limited-edition.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+
+  <div class="product{% if le_mode %} le-mode{% endif %} product--{{ section.settings.media_size }} product--{{ section.settings.gallery_layout }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
     <div class="grid__item product__media-wrapper">
       <media-gallery id="MediaGallery-{{ section.id }}" role="region" {% if section.settings.enable_sticky_info %}class="product__media-gallery"{% endif %} aria-label="{{ 'products.product.media.gallery_viewer' | t }}" data-desktop-layout="{{ section.settings.gallery_layout }}">
         <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
@@ -212,10 +296,10 @@
             </p>
           {%- when 'title' -%}
             <div class="product__title" {{ block.shopify_attributes }}>
-              <h1>{{ product.title | escape }}</h1>
+              <h1>{{ le_title | escape }}</h1>
               <a href="{{ product.url }}" class="product__title">
                 <h2 class="h1">
-                  {{ product.title | escape }}
+                  {{ le_title | escape }}
                 </h2>
               </a>
             </div>
@@ -425,18 +509,64 @@
             {%- endunless -%}
             {% render 'pdp-promo-countdown-banner', block: block %}
           {%- when 'variant_picker' -%}
+            {%- if le_mode and product.has_only_default_variant and block.settings.le_dedicated_banner -%}
+              {%- comment -%} Dedicated LE product without options: banner only {%- endcomment -%}
+              {%- render 'le-banner', config: le_config, style: 'dedicated' -%}
+            {%- endif -%}
             {%- unless product.has_only_default_variant -%}
               {%- if block.settings.picker_type == 'button' -%}
-                <variant-radios class="no-js-hidden" data-section="{{ section.id }}" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
+                <variant-radios class="no-js-hidden" data-section="{{ section.id }}" data-url="{{ product.url }}"{% if le_resync %} data-le-resync{% endif %} {{ block.shopify_attributes }}>
+                  {%- assign le_swatch_rendered = false -%}
                   {%- for option in product.options_with_values -%}
-                      <fieldset class="js product-form__input">
+                      {%- liquid
+                        # Limited Edition option = the option that has SKU-matched LE-only values
+                        assign le_option_index = forloop.index0
+                        assign le_option_is_le = false
+                        if le_variant_ids != ','
+                          for value in option.values
+                            assign le_value_name = value | append: ''
+                            capture le_value_state
+                              render 'le-option-value', product: product, index: le_option_index, value: le_value_name, all_ids: le_variant_ids, active_ids: le_active_ids, le_mode: le_mode
+                            endcapture
+                            unless le_value_state contains 'v'
+                              assign le_option_is_le = true
+                              break
+                            endunless
+                          endfor
+                        endif
+                        # Standard page: one swatch circle + banner per Limited Edition config
+                        assign le_show_swatches = false
+                        if le_option_is_le and le_mode == false and le_swatch_rendered == false and block.settings.le_show_swatch
+                          assign le_show_swatches = true
+                        endif
+                        # Dedicated page: banner in place of the swatches
+                        # (separate LE-only product -> first option)
+                        assign le_show_v3 = false
+                        if le_mode and block.settings.le_dedicated_banner
+                          if le_option_is_le or le_all_le and forloop.first
+                            assign le_show_v3 = true
+                          endif
+                        endif
+                      -%}
+                      <fieldset class="js product-form__input{% if le_show_v3 %} le-fieldset--dedicated{% endif %}">
                         <legend class="form__label">{{ option.name }}</legend>
+                        {%- if le_show_v3 -%}
+                          {%- render 'le-banner', config: le_config, style: 'dedicated' -%}
+                        {%- endif -%}
                         {%- for value in option.values -%}
+                          {%- liquid
+                            # Limited Edition filtering (SKU-matched), see snippets/le-option-value.liquid
+                            assign le_value_name = value | append: ''
+                            capture le_value_state
+                              render 'le-option-value', product: product, index: le_option_index, value: le_value_name, all_ids: le_variant_ids, active_ids: le_active_ids, le_mode: le_mode
+                            endcapture
+                          -%}
+                          {%- unless le_value_state contains 'v' -%}{%- continue -%}{%- endunless -%}
                           <input type="radio" id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
                                 name="{{ option.name }}"
                                 value="{{ value | escape }}"
                                 form="{{ product_form_id }}"
-                                {% if option.selected_value == value %}checked{% endif %}
+                                {% if le_picker_variant.options[le_option_index] == le_value_name %}checked{% endif %}
                           >
                          {% assign imageName = value | replace: ' ', '-' | append: '.png' | downcase %}
                           {% if imageName %}
@@ -449,15 +579,57 @@
                             </label>
                           {% endif %}
                         {%- endfor -%}
+                        {%- if le_show_swatches -%}
+                          {%- for le_cfg in product.metafields.custom.limited_edition.value -%}
+                            {%- capture le_match_id -%}{%- render 'le-config-match', config: le_cfg, product: product -%}{%- endcapture -%}
+                            {%- assign le_match_id = le_match_id | strip | plus: 0 -%}
+                            {%- if le_match_id != 0 -%}
+                              {%- liquid
+                                assign le_match_variant = product.variants | where: 'id', le_match_id | first
+                                assign le_cfg_label = le_cfg.edition_name.value | default: le_match_variant.title
+                                assign le_cfg_href = le_cfg.redirect_url.value | default: le_match_variant.url
+                                assign le_banner_id = 'LEBanner-' | append: section.id | append: '-' | append: le_cfg.system.handle
+                              -%}
+                              {%- unless le_display_mode == 'banner' -%}
+                                {%- render 'le-swatch', config: le_cfg, target_id: le_banner_id, label: le_cfg_label, href: le_cfg_href, mode: le_display_mode -%}
+                              {%- endunless -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                        {%- endif -%}
                       </fieldset>
+                      {%- if le_show_swatches -%}
+                        <div class="le-banners" data-le-banners>
+                          {%- for le_cfg in product.metafields.custom.limited_edition.value -%}
+                            {%- capture le_match_id -%}{%- render 'le-config-match', config: le_cfg, product: product -%}{%- endcapture -%}
+                            {%- assign le_match_id = le_match_id | strip | plus: 0 -%}
+                            {%- if le_match_id != 0 -%}
+                              {%- liquid
+                                assign le_match_variant = product.variants | where: 'id', le_match_id | first
+                                assign le_cfg_href = le_cfg.redirect_url.value | default: le_match_variant.url
+                                assign le_banner_id = 'LEBanner-' | append: section.id | append: '-' | append: le_cfg.system.handle
+                                # both: hidden until its circle is clicked / banner: always visible / swatch: no banner
+                                assign le_cfg_hidden = true
+                                if le_display_mode == 'banner'
+                                  assign le_cfg_hidden = false
+                                endif
+                              -%}
+                              {%- unless le_display_mode == 'swatch' -%}
+                                {%- render 'le-banner', config: le_cfg, style: 'promo', href: le_cfg_href, id: le_banner_id, hidden: le_cfg_hidden -%}
+                              {%- endunless -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                        {%- assign le_swatch_rendered = true -%}
+                      {%- endif -%}
                   {%- endfor -%}
                   <script type="application/json">
                     {{ product.variants | json }}
                   </script>
                 </variant-radios>
               {%- else -%}
-                <variant-selects class="no-js-hidden" data-section="{{ section.id }}" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
+                <variant-selects class="no-js-hidden" data-section="{{ section.id }}" data-url="{{ product.url }}"{% if le_resync %} data-le-resync{% endif %} {{ block.shopify_attributes }}>
                   {%- for option in product.options_with_values -%}
+                    {%- assign le_option_index = forloop.index0 -%}
                     <div class="product-form__input product-form__input--dropdown">
                       <label class="form__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
                         {{ option.name }}
@@ -469,7 +641,14 @@
                           form="{{ product_form_id }}"
                         >
                           {%- for value in option.values -%}
-                            <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %}>
+                            {%- liquid
+                              assign le_value_name = value | append: ''
+                              capture le_value_state
+                                render 'le-option-value', product: product, index: le_option_index, value: le_value_name, all_ids: le_variant_ids, active_ids: le_active_ids, le_mode: le_mode
+                              endcapture
+                            -%}
+                            {%- unless le_value_state contains 'v' -%}{%- continue -%}{%- endunless -%}
+                            <option value="{{ value | escape }}" {% if le_picker_variant.options[le_option_index] == le_value_name %}selected="selected"{% endif %}>
                               {{ value }}
                             </option>
                           {%- endfor -%}
@@ -492,8 +671,18 @@
                 <div class="select">
                   <select name="id" id="Variants-{{ section.id }}" class="select__select" form="{{ product_form_id }}">
                     {%- for variant in product.variants -%}
+                      {%- liquid
+                        assign le_v_token = ',' | append: variant.id | append: ','
+                        if le_mode
+                          unless le_active_ids contains le_v_token
+                            continue
+                          endunless
+                        elsif le_variant_ids contains le_v_token
+                          continue
+                        endif
+                      -%}
                       <option
-                        {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}
+                        {% if variant == le_picker_variant %}selected="selected"{% endif %}
                         {% if variant.available == false %}disabled{% endif %}
                         value="{{ variant.id }}"
                       >
@@ -689,7 +878,10 @@
     endif
   -%}
 
-  <script type="application/ld+json">
+  {%- comment -%}Yoast SEO schema control block: start.{%- endcomment -%}
+{%- assign yoast_seo_settings = shop.metafields.yoast_seo.settings.value | default: shop.metafields.yoast_seo.settings -%}
+{%- if disabled_by_yoast_seo or yoast_seo_settings.schema.useTheme.schema or yoast_seo_settings.schema.useTheme.product -%}
+<script type="application/ld+json">
     {
       "@context": "http://schema.org/",
       "@type": "Product",
@@ -732,7 +924,9 @@
         {%- endfor -%}
       ]
     }
-  </script>
+  {%- comment -%}Yoast SEO schema control block: end.{%- endcomment -%}
+</script>
+{%- endif -%}
 </section>
 
 {% schema %}
@@ -941,6 +1135,26 @@
           ],
           "default": "button",
           "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.label"
+        },
+        {
+          "type": "header",
+          "content": "Limited Edition"
+        },
+        {
+          "type": "paragraph",
+          "content": "Limited Edition variants are matched by SKU from the product's Limited Edition metaobjects and hidden from this picker. The product metafield 'Limited Edition Display Mode' (custom.limited_edition_display_mode) decides: 'both' (default) = circle opens its banner, banner links to the dedicated page; 'swatch' = circle links to the dedicated page; 'banner' = banner always shown, links to the dedicated page."
+        },
+        {
+          "type": "checkbox",
+          "id": "le_show_swatch",
+          "label": "Show Limited Edition swatches and banners",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "le_dedicated_banner",
+          "label": "Show Limited Edition banner instead of swatches on the dedicated page",
+          "default": true
         }
       ]
     },

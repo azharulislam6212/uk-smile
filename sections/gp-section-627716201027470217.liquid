@@ -49,7 +49,7 @@
       class="giS_AUfOnR gp-relative gp-flex gp-flex-col"
     >
       
-  <script src="https://assets.gemcommerce.com/assets-v2/gp-marquee-v7-5.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  {%- unless gp_script_gp_marquee_v7_5_js -%}{%- assign gp_script_gp_marquee_v7_5_js = true -%}<script src="https://assets.gemcommerce.com/assets-v2/gp-marquee-v7-5.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>{%- endunless -%}
   <gp-marquee data-id="g02Rf0pU_1" class="g02Rf0pU_1">
     <script gp-data type="application/json">{"setting":{"activeItem":"0","childItem":["Item 1","Item 2","Item 3","Item 4","Item 5","Item 6"],"direction":"left","hasItemShadow":false,"hoverItem":"0","iconSeparatorSvg":"<svg height=\"20px\" width=\"20px\" data-name=\"dot-outline-filled\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\" data-id=\"508817731477569896\">\n              <path fill=\"currentColor\" strokelinecap=\"round\" strokelinejoin=\"round\" d=\"M156,128a28,28,0,1,1-28-28A28,28,0,0,1,156,128Z\"></path></svg>","isPreview":false,"isShowIconSeparator":false,"itemWidthType":{"desktop":"BASE_ON_NUMBER_OF_ITEMS","mobile":"CUSTOM","tablet":"BASE_ON_NUMBER_OF_ITEMS"},"speed":"0.7","stopOnHover":true,"uid":"g02Rf0pU_1"},"styles":{"align":{"desktop":"center"},"backgroundColor":{"desktop":"transparent"},"iconSeparatorColor":"text-2","iconSeparatorSize":{"desktop":16},"itemBackgroundColor":{"desktop":"transparent"},"itemBorderStyle":{"border":"none","borderType":"none","borderWidth":"1px","color":"#000000","isCustom":false,"width":"1px 1px 1px 1px"},"itemCorner":{"radiusType":"none"},"itemMaxWidth":{"desktop":"300px","mobile":"150px","tablet":"300px"},"itemSpacing":{"desktop":"48px","mobile":"20px"},"sizeSetting":{"desktop":{"height":"Auto","shapeLinked":false,"width":"100%"}}}}</script>
     <div class="gp-flex gp-w-full gp-relative" style="--jc:center">
@@ -77,7 +77,7 @@
       role="presentation"
       data-id="gCJekaqzq3"
       style="--bs:none;--bw:1px 1px 1px 1px;--bc:var(--g-c-line-3, line-3);--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:0px;--btrr:0px;--pt:12px;--pb:12px;--ta:center"
-      class="gp-group/image gp-relative force-publish-1791458613863 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gCJekaqzq3"
+      class="gp-group/image gp-relative force-publish-1795003895809 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gCJekaqzq3"
     >
       <div
         
@@ -86,10 +86,9 @@
       >
         
     <img
-      alt="{{ section.settings.ggCJekaqzq3_alt }}" title="{{ section.settings.ggCJekaqzq3_title }}" width="1200" height="367" draggable="false" quality-type="{&quot;desktop&quot;:&quot;high&quot;}" quality-percent="{&quot;desktop&quot;:100}" data-sizes="auto" sizes="100vw" src="{{ "Allure.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "Allure.png" | file_url }}" loading="lazy"
-      id=""
+      alt="{{ section.settings.ggCJekaqzq3_alt }}" title="{{ section.settings.ggCJekaqzq3_title }}" width="1200" height="367" draggable="false" src="{{ "Allure.png" | file_url }}" loading="eager" fetchpriority="low"
       style="--w:auto;--w-tablet:auto;--w-mobile:auto;--h:auto;--h-tablet:auto;--h-mobile:auto;--b:none;--bc:#000000;--bw:1px 1px 1px 1px;--radiusType:none;--shadow:none;--aspect:1200/367;--aspect-tablet:1200/367;--aspect-mobile:1200/367;--objf:cover"
-      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+      class="gp-inline-block gp-w-full gp-max-w-full"
     />
       </div>
     </div>
@@ -110,7 +109,7 @@
       role="presentation"
       data-id="g_N7gjoG9f"
       style="--bs:none;--bw:1px 1px 1px 1px;--bc:var(--g-c-line-3, line-3);--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:0px;--btrr:0px;--pt:12px;--pb:12px;--ta:center"
-      class="gp-group/image gp-relative force-publish-1791458613864 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto g_N7gjoG9f"
+      class="gp-group/image gp-relative force-publish-1795003895810 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto g_N7gjoG9f"
     >
       <div
         
@@ -119,10 +118,9 @@
       >
         
     <img
-      alt="{{ section.settings.gg_N7gjoG9f_alt }}" title="{{ section.settings.gg_N7gjoG9f_title }}" width="1200" height="367" draggable="false" quality-type="{&quot;desktop&quot;:&quot;high&quot;}" quality-percent="{&quot;desktop&quot;:100}" data-sizes="auto" sizes="100vw" src="{{ "BBC.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "BBC.png" | file_url }}" loading="lazy"
-      id=""
+      alt="{{ section.settings.gg_N7gjoG9f_alt }}" title="{{ section.settings.gg_N7gjoG9f_title }}" width="1200" height="367" draggable="false" src="{{ "BBC.png" | file_url }}" loading="eager" fetchpriority="low"
       style="--w:auto;--w-tablet:auto;--w-mobile:auto;--h:auto;--h-tablet:auto;--h-mobile:auto;--b:none;--bc:#000000;--bw:1px 1px 1px 1px;--radiusType:none;--shadow:none;--aspect:1200/367;--aspect-tablet:1200/367;--aspect-mobile:1200/367;--objf:cover"
-      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+      class="gp-inline-block gp-w-full gp-max-w-full"
     />
       </div>
     </div>
@@ -143,7 +141,7 @@
       role="presentation"
       data-id="gcoh69PSN6"
       style="--bs:none;--bw:1px 1px 1px 1px;--bc:var(--g-c-line-3, line-3);--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:0px;--btrr:0px;--pt:12px;--pb:12px;--ta:center"
-      class="gp-group/image gp-relative force-publish-1791458613864 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gcoh69PSN6"
+      class="gp-group/image gp-relative force-publish-1795003895811 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gcoh69PSN6"
     >
       <div
         
@@ -152,10 +150,9 @@
       >
         
     <img
-      alt="{{ section.settings.ggcoh69PSN6_alt }}" title="{{ section.settings.ggcoh69PSN6_title }}" width="1200" height="367" draggable="false" quality-type="{&quot;desktop&quot;:&quot;high&quot;}" quality-percent="{&quot;desktop&quot;:100}" data-sizes="auto" sizes="100vw" src="{{ "Daily_Mail.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "Daily_Mail.png" | file_url }}" loading="lazy"
-      id=""
+      alt="{{ section.settings.ggcoh69PSN6_alt }}" title="{{ section.settings.ggcoh69PSN6_title }}" width="1200" height="367" draggable="false" src="{{ "Daily_Mail.png" | file_url }}" loading="eager" fetchpriority="low"
       style="--w:auto;--w-tablet:auto;--w-mobile:auto;--h:auto;--h-tablet:auto;--h-mobile:auto;--b:none;--bc:#000000;--bw:1px 1px 1px 1px;--radiusType:none;--shadow:none;--aspect:1200/367;--aspect-tablet:1200/367;--aspect-mobile:1200/367;--objf:cover"
-      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+      class="gp-inline-block gp-w-full gp-max-w-full"
     />
       </div>
     </div>
@@ -176,7 +173,7 @@
       role="presentation"
       data-id="gWXxIQkayA"
       style="--bs:none;--bw:1px 1px 1px 1px;--bc:var(--g-c-line-3, line-3);--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:0px;--btrr:0px;--pt:12px;--pb:12px;--ta:center"
-      class="gp-group/image gp-relative force-publish-1791458613865 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gWXxIQkayA"
+      class="gp-group/image gp-relative force-publish-1795003895812 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gWXxIQkayA"
     >
       <div
         
@@ -185,10 +182,9 @@
       >
         
     <img
-      alt="{{ section.settings.ggWXxIQkayA_alt }}" title="{{ section.settings.ggWXxIQkayA_title }}" width="1200" height="367" draggable="false" quality-type="{&quot;desktop&quot;:&quot;high&quot;}" quality-percent="{&quot;desktop&quot;:100}" data-sizes="auto" sizes="100vw" src="{{ "Esquire.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "Esquire.png" | file_url }}" loading="lazy"
-      id=""
+      alt="{{ section.settings.ggWXxIQkayA_alt }}" title="{{ section.settings.ggWXxIQkayA_title }}" width="1200" height="367" draggable="false" src="{{ "Esquire.png" | file_url }}" loading="eager" fetchpriority="low"
       style="--w:auto;--w-tablet:auto;--w-mobile:auto;--h:auto;--h-tablet:auto;--h-mobile:auto;--b:none;--bc:#000000;--bw:1px 1px 1px 1px;--radiusType:none;--shadow:none;--aspect:1200/367;--aspect-tablet:1200/367;--aspect-mobile:1200/367;--objf:cover"
-      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+      class="gp-inline-block gp-w-full gp-max-w-full"
     />
       </div>
     </div>
@@ -209,7 +205,7 @@
       role="presentation"
       data-id="gNR-C-S79B"
       style="--bs:none;--bw:1px 1px 1px 1px;--bc:var(--g-c-line-3, line-3);--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:0px;--btrr:0px;--pt:12px;--pb:12px;--ta:center"
-      class="gp-group/image gp-relative force-publish-1791458613865 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gNR-C-S79B"
+      class="gp-group/image gp-relative force-publish-1795003895813 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gNR-C-S79B"
     >
       <div
         
@@ -218,10 +214,9 @@
       >
         
     <img
-      alt="{{ section.settings.ggNR-C-S79B_alt }}" title="{{ section.settings.ggNR-C-S79B_title }}" width="1200" height="367" draggable="false" quality-type="{&quot;desktop&quot;:&quot;high&quot;}" quality-percent="{&quot;desktop&quot;:100}" data-sizes="auto" sizes="100vw" src="{{ "Essence.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "Essence.png" | file_url }}" loading="lazy"
-      id=""
+      alt="{{ section.settings.ggNR-C-S79B_alt }}" title="{{ section.settings.ggNR-C-S79B_title }}" width="1200" height="367" draggable="false" src="{{ "Essence.png" | file_url }}" loading="eager" fetchpriority="low"
       style="--w:auto;--w-tablet:auto;--w-mobile:auto;--h:auto;--h-tablet:auto;--h-mobile:auto;--b:none;--bc:#000000;--bw:1px 1px 1px 1px;--radiusType:none;--shadow:none;--aspect:1200/367;--aspect-tablet:1200/367;--aspect-mobile:1200/367;--objf:cover"
-      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+      class="gp-inline-block gp-w-full gp-max-w-full"
     />
       </div>
     </div>
@@ -242,7 +237,7 @@
       role="presentation"
       data-id="gV31_ueZXV"
       style="--bs:none;--bw:1px 1px 1px 1px;--bc:var(--g-c-line-3, line-3);--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:0px;--btrr:0px;--pt:12px;--pb:12px;--ta:center"
-      class="gp-group/image gp-relative force-publish-1791458613866 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gV31_ueZXV"
+      class="gp-group/image gp-relative force-publish-1795003895813 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gV31_ueZXV"
     >
       <div
         
@@ -251,10 +246,9 @@
       >
         
     <img
-      alt="{{ section.settings.ggV31_ueZXV_alt }}" title="{{ section.settings.ggV31_ueZXV_title }}" width="1200" height="233" draggable="false" quality-type="{&quot;desktop&quot;:&quot;high&quot;}" quality-percent="{&quot;desktop&quot;:100}" data-sizes="auto" sizes="100vw" src="{{ "The_Independent.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "The_Independent.png" | file_url }}" loading="lazy"
-      id=""
+      alt="{{ section.settings.ggV31_ueZXV_alt }}" title="{{ section.settings.ggV31_ueZXV_title }}" width="1200" height="233" draggable="false" src="{{ "The_Independent.png" | file_url }}" loading="eager" fetchpriority="low"
       style="--w:auto;--w-tablet:auto;--w-mobile:auto;--h:auto;--h-tablet:auto;--h-mobile:auto;--b:none;--bc:#000000;--bw:1px 1px 1px 1px;--radiusType:none;--shadow:none;--aspect:1200/233;--aspect-tablet:1200/233;--aspect-mobile:1200/233;--objf:cover"
-      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+      class="gp-inline-block gp-w-full gp-max-w-full"
     />
       </div>
     </div>

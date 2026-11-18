@@ -1,0 +1,33 @@
+{%- comment -%}
+  Outputs the id of the first product variant whose SKU matches one of the
+  config's `skus` (case-insensitive, trimmed). Outputs nothing when the config
+  is disabled or no variant matches.
+
+  Accepts: config (limited_edition_config metaobject), product
+  Usage:
+    {%- capture le_match_id -%}{%- render 'le-config-match', config: cfg, product: product -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign le_cm_id = ''
+  # Keys: enabled | enable_limited_edition, skus | limited_edition_skus
+  if config.enabled.value == true or config.enable_limited_edition.value == true
+    assign le_cm_skus = config.skus.value | default: config.limited_edition_skus.value
+    for le_cm_sku in le_cm_skus
+      assign le_cm_target = le_cm_sku | strip | upcase
+      if le_cm_target == blank
+        continue
+      endif
+      for le_cm_variant in product.variants
+        assign le_cm_vsku = le_cm_variant.sku | strip | upcase
+        if le_cm_vsku == le_cm_target
+          assign le_cm_id = le_cm_variant.id
+          break
+        endif
+      endfor
+      if le_cm_id != blank
+        break
+      endif
+    endfor
+  endif
+  echo le_cm_id
+-%}

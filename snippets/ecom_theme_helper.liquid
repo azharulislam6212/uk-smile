@@ -1,3 +1,7 @@
+{%- comment -%}
+This file has been modified by the Yoast SEO for Shopify app.
+You can learn more about this (and learn how to cleanly revert these changes) at https://yoa.st/removing-theme-changes.
+{%- endcomment -%}
 <link rel="preconnect" href="https://cdn.ecomposer.app" crossorigin />
 <link rel="dns-prefetch" href="https://cdn.ecomposer.app" />
 <link rel="prefetch" href="https://cdn.ecomposer.app/vendors/css/ecom-base.css" as="style" />
@@ -32,7 +36,11 @@
 	{%- endif -%}
 {%- endif -%}
 {%- if tmpl ==  'page' and  page != blank  and page.metafields.ecomposer and page.metafields.ecomposer.featured_image  -%}
-	<meta property="og:image" content="{{page.metafields.ecomposer.featured_image.value}}" />
+	{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
+{%- if disabled_by_yoast_seo -%}
+<meta property="og:image" content="{{page.metafields.ecomposer.featured_image.value}}" />
+{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
+{%- endif -%}
 	<meta property="og:image:alt" content="{{page_title}}" />
 {%- endif -%}
 <style type="text/css" class="ecom-theme-helper">

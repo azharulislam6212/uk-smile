@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Limited Edition - swatch circles + banners (standard page),
+   banner in place of swatches (dedicated page)
+
+   Colours come from each limited_edition_config metaobject as custom properties
+   (see snippets/le-gradient.liquid):
+     --le-c0  light tint   --le-c1 start   --le-c2 mid   --le-c3 end (dark)
+   Only the gradient *shape* (stop positions from the design) lives here.
+   Neutral greys are used as fallbacks so nothing is tied to one colour.
+   ========================================================================== */
+
+/* ---------- Shared vertical swatch gradient ---------- */
+.le-swatch,
+.le-banner__swatch {
+  background: linear-gradient(
+    180deg,
+    var(--le-c1, #e6e6e6) 34.6%,
+    var(--le-c2, #a6a6a6) 84.1%,
+    var(--le-c3, #595959) 95.7%
+  );
+}
+
+/* ==========================================================================
+   Swatch circle (standard page)
+   Same size/spacing as the theme's 30px colour circles; the ring matches the
+   theme's 40px "selected" ring and shows when its banner is open.
+   ========================================================================== */
+.le-swatch {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  margin: 0.7rem 12px 0.2rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 0;
+  color: transparent;
+  vertical-align: baseline;
+  cursor: pointer;
+  text-decoration: none;
+  /* Hidden text sits at the top, like the theme colour labels, so baselines match */
+  display: inline-flex;
+  align-items: flex-start;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Ring (default state) - thicker while its banner is open */
+.le-swatch::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -5px;
+  left: -5px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #000;
+  border-radius: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: border-width 0.15s ease;
+}
+
+.le-swatch.is-active::before {
+  border-width: 2px;
+}
+
+/* Overlay state: GIF / image / video on top of the gradient, clipped to the circle */
+.le-swatch__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.le-swatch__overlay img,
+.le-swatch__overlay video,
+.le-swatch__overlay .le-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.le-swatch--overlay-hover .le-swatch__overlay,
+.le-swatch--overlay-active .le-swatch__overlay {
+  opacity: 0;
+}
+
+.le-swatch--overlay-hover:hover .le-swatch__overlay,
+.le-swatch--overlay-hover:focus-visible .le-swatch__overlay,
+.le-swatch--overlay-hover.is-active .le-swatch__overlay,
+.le-swatch--overlay-active.is-active .le-swatch__overlay {
+  opacity: 1;
+}
+
+.le-swatch:focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 7px;
+}
+
+/* ==========================================================================
+   Banner
+   ========================================================================== */
+.le-banners {
+  max-width: 100%;
+}
+
+.le-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 88px;
+  margin: 1.2rem 0 2rem;
+  border-radius: 5px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    90deg,
+    var(--le-c0, #f2f2f2) 4.3%,
+    var(--le-c1, #e6e6e6) 20.2%,
+    var(--le-c2, #a6a6a6) 74.5%,
+    var(--le-c3, #595959) 100%
+  );
+  color: var(--le-c3, rgb(var(--color-foreground)));
+  text-decoration: none;
+}
+
+.le-banner[hidden] {
+  display: none;
+}
+
+.le-banners .le-banner {
+  animation: le-fade-in 0.3s ease;
+}
+
+@keyframes le-fade-in {
+  from { opacity: 0; transform: translateY(-0.4rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media screen and (min-width: 750px) {
+  .le-banner {
+    height: 95px;
+  }
+}
+
+/* Product imagery / GIF / video (transparent PNG over the gradient, or full artwork) */
+.le-banner__media,
+.le-banner__media picture,
+.le-banner__media .le-video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.le-banner__img,
+.le-banner__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  transition: transform 0.6s ease;
+}
+
+@media screen and (max-width: 749px) {
+  /* Keep the transparent left side of the artwork behind the text on narrow screens */
+  .le-banner__img,
+  .le-banner__media video {
+    object-position: left center;
+  }
+}
+
+.le-banner__content {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0 1.6rem 0 1.65rem;
+}
+
+/* Swatch circle: gradient + navy ring + white outer ring */
+.le-banner__swatch {
+  flex: 0 0 auto;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0.5rem 0.2rem 0.5rem 0.45rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(var(--color-foreground)), 0 0 0 5px #fff;
+}
+
+.le-banner__text {
+  max-width: 12.5rem;
+  color: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Badge - top right */
+.le-banner__badge {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid #fff;
+  border-radius: 0.45rem;
+  background: var(--le-badge-bg, rgba(255, 255, 255, 0.8));
+  color: var(--le-badge-color, var(--le-c3, rgb(var(--color-foreground))));
+  box-shadow: 0 0.6rem 0.6rem rgba(0, 0, 0, 0.25);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 749px) {
+  .le-banner__badge {
+    font-size: 1.2rem;
+    padding: 0.2rem 0.7rem;
+  }
+}
+
+/* Standard page: clickable banner -> dedicated product page */
+.le-banner--promo .le-banner__text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25rem;
+}
+
+.le-banner--promo:hover .le-banner__img {
+  transform: scale(1.03);
+}
+
+.le-banner--promo:hover .le-banner__text {
+  text-decoration-thickness: 2px;
+}
+
+.le-banner--promo:focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 3px;
+}
+
+/* Dedicated page: banner replaces the colour swatches */
+fieldset.le-fieldset--dedicated.product-form__input {
+  max-width: none;
+}
+
+.le-banner--dedicated {
+  margin: 0.8rem 0 0.4rem;
+}
+
+fieldset.le-fieldset--dedicated.product-form__input input[type='radio'] + label {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-banner__img,
+  .le-swatch::before,
+  .le-swatch__overlay,
+  .le-banners .le-banner {
+    transition: none;
+    animation: none;
+  }
+}
