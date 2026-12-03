@@ -2,6 +2,26 @@
 This file has been modified by the Yoast SEO for Shopify app.
 You can learn more about this (and learn how to cleanly revert these changes) at https://yoa.st/removing-theme-changes.
 {%- endcomment -%}
+{%- liquid
+  # Pricing Policy: only when enabled in Theme settings and at least one variant has a compare-at price
+  assign show_pricing_policy = false
+  assign pricing_policy_modal_id = ''
+  if settings.enable_pricing_policy
+    for variant in product.variants
+      if variant.compare_at_price > variant.price
+        assign show_pricing_policy = true
+        break
+      endif
+    endfor
+  endif
+  if show_pricing_policy
+    assign pricing_policy_modal_id = 'PricingPolicyModal-' | append: section.id
+    assign pricing_policy_title = settings.pricing_policy_title
+    if pricing_policy_title == blank
+      assign pricing_policy_title = 'products.product.price.pricing_policy' | t
+    endif
+  endif
+-%}
 <section id="MainProduct-{{ section.id }}" class="page-width section-{{ section.id }}-padding" data-section="{{ section.id }}">
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
@@ -345,7 +365,7 @@ You can learn more about this (and learn how to cleanly revert these changes) at
       </div> {% endcomment %}
           {%- when 'price' -%}
             <div class="no-js-hidden" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
-              {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+              {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large', pricing_policy_modal: pricing_policy_modal_id -%}
             </div>
             {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
               <div class="product__tax caption rte">
@@ -847,6 +867,18 @@ You can learn more about this (and learn how to cleanly revert these changes) at
       </div>
     </div>
   </product-modal>
+
+  {%- if show_pricing_policy -%}
+    <modal-dialog id="{{ pricing_policy_modal_id }}" class="product-popup-modal pricing-policy-modal">
+      <div role="dialog" aria-label="{{ pricing_policy_title | escape }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
+        <button id="ModalClose-PricingPolicy-{{ section.id }}" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
+        <div class="product-popup-modal__content-info">
+          <h2 class="h2">{{ pricing_policy_title }}</h2>
+          <div class="rte">{{ settings.pricing_policy_content }}</div>
+        </div>
+      </div>
+    </modal-dialog>
+  {%- endif -%}
 
   {% assign popups = section.blocks | where: "type", "popup" %}
   {%- for block in popups -%}

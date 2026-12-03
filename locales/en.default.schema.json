@@ -292,6 +292,21 @@
         }
       }
     },
+    "pricing_policy": {
+      "name": "Pricing Policy",
+      "settings": {
+        "enable_pricing_policy": {
+          "label": "Enable Pricing Policy",
+          "info": "Shows a \"Comp value\" link with a popup under the compare-at price on product pages. Only appears when the product has a compare-at price."
+        },
+        "pricing_policy_title": {
+          "label": "Popup heading"
+        },
+        "pricing_policy_content": {
+          "label": "Popup content"
+        }
+      }
+    },
     "cart": {
       "name": "Cart",
       "settings": {

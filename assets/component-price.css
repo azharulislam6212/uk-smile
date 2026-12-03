@@ -93,3 +93,95 @@
   text-transform: uppercase;
   color: rgba(var(--color-foreground), 0.7);
 }
+
+/* Pricing Policy: "Comp value" trigger under the compare-at price */
+.price__compare {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  vertical-align: top;
+}
+
+.pricing-policy__opener {
+  display: block;
+}
+
+.pricing-policy__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.2rem 0 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.pricing-policy__button:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.pricing-policy__icon {
+  flex-shrink: 0;
+}
+
+/* Pricing Policy popup: compact version of the product popup */
+.pricing-policy-modal .product-popup-modal__content {
+  height: auto;
+  max-height: 80vh;
+  max-width: 70rem;
+  padding: 1rem 3rem 3rem;
+}
+
+.pricing-policy-modal .product-popup-modal__toggle {
+  margin: 1.5rem 0 -4rem auto;
+}
+
+.pricing-policy-modal .product-popup-modal__content-info > .h2 {
+  margin: 2.2rem 5rem 2rem 0;
+}
+
+.pricing-policy-modal .rte p {
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.pricing-policy-modal .rte strong {
+  color: rgb(var(--color-foreground));
+}
+
+/* Pricing Policy popup: smooth open/close */
+.pricing-policy-modal {
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s, z-index 0s linear 0.3s;
+}
+
+.pricing-policy-modal[open] {
+  transition: opacity 0.3s ease, visibility 0s linear 0s, z-index 0s linear 0s;
+}
+
+.pricing-policy-modal .product-popup-modal__content {
+  transform: translateX(-50%) translateY(2rem) scale(0.97);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pricing-policy-modal[open] .product-popup-modal__content {
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Keep the page from shifting sideways when the scrollbar is hidden */
+html {
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-policy-modal,
+  .pricing-policy-modal[open],
+  .pricing-policy-modal .product-popup-modal__content {
+    transition: none;
+  }
+}
