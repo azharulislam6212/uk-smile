@@ -3,10 +3,13 @@
  * 0. Swatch overlay videos play only while the overlay state is visible.
  * 1. Re-sync the variant picker when the default variant was a Limited Edition
  *    one (standard page falls back to a regular colour).
- * 2. Swatch circles: clicking one shows that Limited Edition's banner and hides
- *    any other; clicking it again (or choosing a regular colour) hides it.
+ * 2. Swatch circles: clicking one shows its target - the Limited Edition banner
+ *    ('both' mode) or the "Colour: <name> ->" legend link ('swatch' mode) - and
+ *    hides any other; clicking it again (or choosing a regular colour) hides it.
  *    The open swatch gets a thicker ring.
  */
+
+
 (function () {
   'use strict';
 
@@ -63,6 +66,9 @@
     var banner = document.getElementById(swatch.getAttribute('data-le-swatch'));
     swatch.classList.toggle('is-active', active);
     swatch.setAttribute('aria-expanded', active ? 'true' : 'false');
+    // Hide the checked regular colour's ring while this circle is open
+    var fieldset = swatch.closest('fieldset');
+    if (fieldset) fieldset.classList.toggle('le-has-active', active);
     syncOverlay(swatch, swatch.matches(':hover'));
     if (!banner) return;
     banner.hidden = !active;

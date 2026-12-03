@@ -84,13 +84,13 @@
     "sold_out_badge_color_scheme": "inverse",
     "accent_icons": "text",
     "social_twitter_link": "",
-    "social_facebook_link": "",
-    "social_pinterest_link": "",
-    "social_instagram_link": "",
-    "social_tiktok_link": "",
+    "social_facebook_link": "https:\/\/www.facebook.com\/smiletherapy",
+    "social_pinterest_link": "https:\/\/www.pinterest.com\/shopsmiletherapy\/",
+    "social_instagram_link": "https:\/\/www.instagram.com\/smiletherapyshop\/",
+    "social_tiktok_link": "https:\/\/www.tiktok.com\/@smile_therapy",
     "social_tumblr_link": "",
     "social_snapchat_link": "",
-    "social_youtube_link": "",
+    "social_youtube_link": "https:\/\/www.youtube.com\/@SmileTherapyUK",
     "social_vimeo_link": "",
     "predictive_search_enabled": true,
     "predictive_search_show_vendor": false,
@@ -238,7 +238,7 @@
           "7dfadb85-38ec-46dc-b9dc-0d41f5e04ce6": {
             "type": "footer-info",
             "settings": {
-              "heading": "<p><strong>Business Address:<\/strong> AJ Sells LTD, 124 City Road, London, EC1V 2NX, United Kingdom<\/p><p><strong>Organisation Number: 14827610<\/strong><\/p><p><strong>Email: <\/strong><a href=\"mailto:support@smile-therapy.co.uk\" title=\"mailto:support@smile-therapy.co.uk\">support@smile-therapy.co.uk<br\/><br\/><\/a><strong>Disclaimer: <\/strong><em><br\/><\/em>Products are for cosmetic oral care only and are not medical devices. Results may vary. Always consult a dental professional if unsure.<\/p>",
+              "heading": "<p><strong>Business Address:<\/strong>&nbsp;AJ Sells LTD,&nbsp;124 City Road, London, EC1V 2NX, United Kingdom<\/p><p><strong>Organisation Number: 14827610<\/strong><\/p><p><strong>Email: <\/strong><a href=\"mailto:support@smile-therapy.co.uk\" title=\"mailto:support@smile-therapy.co.uk\">support@smile-therapy.co.uk<br\/><br\/><\/a><strong>Disclaimer:&nbsp;<\/strong><em><br\/><\/em>Products are for cosmetic oral care only and are not medical devices. Results may vary. Always consult a dental professional if unsure.<\/p>",
               "logo": "shopify:\/\/shop_images\/logo.png"
             }
           }
@@ -249,12 +249,13 @@
           "6d635317-50a3-402f-b5ea-785506742a63",
           "7dfadb85-38ec-46dc-b9dc-0d41f5e04ce6"
         ],
+        "custom_css": [],
         "settings": {
           "bg": "#151414",
           "newsletter_enable": true,
           "newsletter_heading": "Join the Smile Therapy Family!",
           "newsletter_description": "Plus get early access to new launches and our best oral care tips!",
-          "show_social": false,
+          "show_social": true,
           "payment_enable": true,
           "payments": "shopify:\/\/shop_images\/card_strip_f272b931-3010-488c-aba1-b78cc5e06173.png",
           "copyright1": true,
@@ -610,9 +611,9 @@
   },
   "platform_customizations": {
     "custom_css": [
-      ".image-blk {animation: none !important; transform: none !important;}",
-      "@media (min-width: 768px) {.hero_banner_section {position: relative; overflow: visible; } .custom-container, .custom-row, .custom-col {position: static; } .image-blk {position: absolute !important; inset: auto auto -45px 60% !important; width: 55% !important; } .image-blk img {width: 85% !important; max-width: none !important; }}",
-      "@media (max-width: 767px) {.image-blk {position: relative !important; inset: auto !important; width: 90% !important; margin: 20px auto 0 !important; }}",
+      ".hero_banner_section .image-blk {animation: none !important; transform: none !important;}",
+      "@media (min-width: 768px) {.hero_banner_section {position: relative; overflow: visible; } .hero_banner_section .custom-container, .hero_banner_section .custom-row, .hero_banner_section .custom-col {position: static; } .hero_banner_section .image-blk {position: absolute !important; inset: auto auto -45px 60% !important; width: 55% !important; } .hero_banner_section .image-blk img {width: 85% !important; max-width: none !important; }}",
+      "@media (max-width: 767px) {.hero_banner_section .image-blk {position: relative !important; inset: auto !important; width: 90% !important; margin: 20px auto 0 !important; }}",
       ".hero_banner_section .heading,.hero_banner_section .content p {color: #fff !important;}"
     ]
   },

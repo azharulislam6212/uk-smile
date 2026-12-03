@@ -3,25 +3,23 @@
     "1662408039b6d761a1": {
       "type": "index-custom-section-banner",
       "custom_css": [
-        ".image-blk {animation: none !important; transform: none !important;}",
-        "@media (min-width: 768px) {.hero_banner_section {position: relative; overflow: visible; } .custom-container, .custom-row, .custom-col {position: static; } .image-blk {position: absolute !important; inset: auto auto -55px 60% !important; width: 55% !important; } .image-blk img {width: 85% !important; max-width: none !important; }}",
-        "@media (max-width: 767px) {.image-blk {position: relative !important; inset: auto !important; width: 90% !important; margin: 20px auto 0 !important; }}"
+        "@media (min-width: 768px) {#banner {position: relative; overflow: visible; } #banner :is(.custom-container, .custom-row, .custom-col):has(.image-blk) {position: static; } #banner .image-blk {animation: none !important; transform: none !important; position: absolute !important; inset: auto auto -45px 40% !important; width: 37% !important; z-index: 2; } #banner .image-blk img {display: block; width: 100% !important; height: auto !important; max-width: none !important; }}"
       ],
       "settings": {
-        "background-d": "shopify:\/\/shop_images\/Teaser_Desktop_1642x682_bfe4123e-1807-4f5f-b3d5-c9e20adb25c5.png",
-        "background-m": "shopify:\/\/shop_images\/Teaser_Mobile_1080x1080_99cd0953-5ae3-4ef6-bdfd-d8c253458732.png",
+        "background-d": "shopify:\/\/shop_images\/Teaser_Desktop_1642x682_b7be62be-02e7-42d0-8e42-a6d7ddf4a65e.png",
+        "background-m": "shopify:\/\/shop_images\/Teaser_Mobile_1080x1080_d76115c8-3e2f-4a27-b0e7-e6d878fd41f9.png",
         "color1": "#dd88ff",
         "badge": "Early Access",
         "subtitle": "",
-        "title": "V34 Teeth Whitening Strips",
-        "description": "<p>Say goodbye to Stubborn yellow stains and get pearly white teeth from the comfort of your home.<\/p>",
+        "title": "v34 Teeth Whitening Strips",
+        "description": "<p>Stay goodbye to Stubborn yellow stains and get pearly white teeth from the comfort of your home.<\/p>",
         "btn-color1": "",
-        "btn_text_1": "ORDER NOW",
-        "btn_link_1": "https:\/\/www.smile-therapy.co.uk\/products\/v34-purple-teeth-whitening-strips?_pos=2&_psq=v34&_psid=63f377b37&_ss=e",
+        "btn_text_1": "View All Products",
+        "btn_link_1": "https:\/\/www.smile-therapy.co.uk\/collections\/smile-therapy-catalogue",
         "btn-color2": "",
-        "btn_text_2": "vIEW ALL PRODUCTS",
-        "btn_link_2": "shopify:\/\/collections\/smile-therapy-catalogue",
-        "image": "shopify:\/\/shop_images\/Product_V34_TWS.png"
+        "btn_text_2": "Shop Now",
+        "btn_link_2": "https:\/\/www.smile-therapy.co.uk\/products\/v34-purple-teeth-whitening-strips?currency=GBP&country=GB&variant=55731232244088&stkn=5ce818766490&",
+        "image": "shopify:\/\/shop_images\/Product_V34_TWS_8ee6883b-6aea-4149-9d88-e07eae495511.png"
       }
     },
     "16624171275daadf66": {

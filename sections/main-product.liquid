@@ -94,7 +94,7 @@ You can learn more about this (and learn how to cleanly revert these changes) at
 
     # Display Mode (product metafield custom.limited_edition_display_mode), applies to every LE on this product:
     #   both (default) = circle opens banner, banner links to URL
-    #   swatch         = circle only, circle links to URL
+    #   swatch         = circle only, circle reveals a "Colour: <name> ->" link (to URL) in the legend
     #   banner         = banner only (always visible), banner links to URL
     assign le_display_mode = product.metafields.custom.limited_edition_display_mode.value | default: 'both' | strip | downcase
     unless le_display_mode == 'swatch' or le_display_mode == 'banner'
@@ -549,7 +549,30 @@ You can learn more about this (and learn how to cleanly revert these changes) at
                         endif
                       -%}
                       <fieldset class="js product-form__input{% if le_show_v3 %} le-fieldset--dedicated{% endif %}">
-                        <legend class="form__label">{{ option.name }}</legend>
+                        <legend class="form__label">
+                          {{- option.name -}}
+                          {%- if le_show_swatches and le_display_mode == 'swatch' -%}
+                            {%- comment -%} 'swatch' mode: clicking a circle reveals its link here {%- endcomment -%}
+                            {%- for le_cfg in product.metafields.custom.limited_edition.value -%}
+                              {%- capture le_match_id -%}{%- render 'le-config-match', config: le_cfg, product: product -%}{%- endcapture -%}
+                              {%- assign le_match_id = le_match_id | strip | plus: 0 -%}
+                              {%- if le_match_id != 0 -%}
+                                {%- liquid
+                                  assign le_match_variant = product.variants | where: 'id', le_match_id | first
+                                  # Link text: metaobject hyperlink_text, then edition_name, then variant title.
+                                  # A typed arrow is removed (one is added after the text).
+                                  assign le_cfg_label = le_cfg.hyperlink_text.value | default: le_cfg.edition_name.value | default: le_match_variant.title | remove: '→' | strip
+                                  assign le_cfg_href = le_cfg.redirect_url.value | default: le_match_variant.url
+                                  assign le_link_id = 'LELink-' | append: section.id | append: '-' | append: le_cfg.system.handle
+                                -%}
+                                <span class="le-legend-link" id="{{ le_link_id }}" hidden>:
+                                  <a href="{{ le_cfg_href }}" class="le-legend-link__a">
+                                    {{- le_cfg_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+                                </span>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          {%- endif -%}
+                        </legend>
                         {%- if le_show_v3 -%}
                           {%- render 'le-banner', config: le_config, style: 'dedicated' -%}
                         {%- endif -%}
@@ -587,11 +610,14 @@ You can learn more about this (and learn how to cleanly revert these changes) at
                               {%- liquid
                                 assign le_match_variant = product.variants | where: 'id', le_match_id | first
                                 assign le_cfg_label = le_cfg.edition_name.value | default: le_match_variant.title
-                                assign le_cfg_href = le_cfg.redirect_url.value | default: le_match_variant.url
-                                assign le_banner_id = 'LEBanner-' | append: section.id | append: '-' | append: le_cfg.system.handle
+                                # both: circle opens its banner / swatch: circle reveals its legend link
+                                assign le_target_id = 'LEBanner-' | append: section.id | append: '-' | append: le_cfg.system.handle
+                                if le_display_mode == 'swatch'
+                                  assign le_target_id = 'LELink-' | append: section.id | append: '-' | append: le_cfg.system.handle
+                                endif
                               -%}
                               {%- unless le_display_mode == 'banner' -%}
-                                {%- render 'le-swatch', config: le_cfg, target_id: le_banner_id, label: le_cfg_label, href: le_cfg_href, mode: le_display_mode -%}
+                                {%- render 'le-swatch', config: le_cfg, target_id: le_target_id, label: le_cfg_label -%}
                               {%- endunless -%}
                             {%- endif -%}
                           {%- endfor -%}
@@ -1142,7 +1168,7 @@ You can learn more about this (and learn how to cleanly revert these changes) at
         },
         {
           "type": "paragraph",
-          "content": "Limited Edition variants are matched by SKU from the product's Limited Edition metaobjects and hidden from this picker. The product metafield 'Limited Edition Display Mode' (custom.limited_edition_display_mode) decides: 'both' (default) = circle opens its banner, banner links to the dedicated page; 'swatch' = circle links to the dedicated page; 'banner' = banner always shown, links to the dedicated page."
+          "content": "Limited Edition variants are matched by SKU from the product's Limited Edition metaobjects and hidden from this picker. The product metafield 'Limited Edition Display Mode' (custom.limited_edition_display_mode) decides: 'both' (default) = circle opens its banner, banner links to the dedicated page; 'swatch' = circle shows a 'Colour: Edition name →' link that goes to the dedicated page; 'banner' = banner always shown, links to the dedicated page."
         },
         {
           "type": "checkbox",

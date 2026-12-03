@@ -17,7 +17,6 @@
         },
         "judge_me_reviews_preview_badge_4nkgWb": {
           "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/preview_badge\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "disabled": true,
           "settings": {}
         },
         "price": {
@@ -28,7 +27,7 @@
           "type": "methods",
           "settings": {
             "clearpay_img": "shopify:\/\/shop_images\/CP_logo.png",
-            "clearpay_text": "Or 4 interest-free payments of  £4.25   with",
+            "clearpay_text": "Or 4 interest-free payments of  £4.99   with",
             "klarna_img": "shopify:\/\/shop_images\/klarna.png",
             "klarna_text": "Or pay later, get it tomorrow with"
           }
@@ -37,7 +36,7 @@
           "type": "custom_tags",
           "settings": {
             "tag_icon_1": "shopify:\/\/shop_images\/Untitled_design_88.png",
-            "first_tag": "OUR BIGGEST SALE YET | FREE UK DELIVERY after 25th Nov | NO MINIMUM SPEND",
+            "first_tag": "OUR BIGGEST SALE YET | FREE UK DELIVERY | NO MINIMUM SPEND",
             "second_tag": ""
           }
         },
@@ -143,14 +142,14 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "<p>\"Really impressed with these strips! They're so easy to apply, and my smile looked noticeably brighter after using them. \"<\/p>",
+            "heading": "<h3>\"REALLY IMPRESSED WITH THESE STRIPS! THEY'RE SO EASY TO APPLY, AND MY SMILE LOOKED NOTICEABLY BRIGHTER AFTER USING THEM\".<\/h3>",
             "heading_size": "h2"
           }
         },
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>- Sherrie. L<\/p>"
+            "text": "<h4>- Sherrie. L<\/h4>"
           }
         }
       },
@@ -175,7 +174,7 @@
           "settings": {
             "heading": "Key Features",
             "icon": "star",
-            "row_content": "<ul><li>Dual-action PAP+ whitening and V34 colour correction<\/li><li>Helps reduce yellow tones for brighter-looking teeth<\/li><li>Targets everyday stains from coffee, tea and wine<\/li><li>Peroxide-free formula designed for gentle whitening<\/li><li>Thin strips for a comfortable, secure fit<\/li><li>Easy 30-minute application with no messy trays<\/li><li>Refreshing mint flavour<\/li><li>14 complete whitening treatments included<\/li><\/ul>",
+            "row_content": "<ul><li>Dual-action PAP+ whitening and V34 colour correction<\/li><li>Helps reduce yellow tones for brighter-looking teeth<\/li><li>Targets everyday stains from coffee, tea and wine<\/li><li>A peroxide-free formula designed to be gentle on tooth enamel<\/li><li>Thin strips for a comfortable, secure fit<\/li><li>Easy 30-minute application with no messy trays<\/li><li>Refreshing mint flavour<\/li><li>14 complete whitening treatments included<\/li><\/ul>",
             "page": ""
           }
         },
@@ -184,7 +183,7 @@
           "settings": {
             "heading": "Ingredients",
             "icon": "leaf",
-            "row_content": "<ul><li>Cellulose Gum, Hydroxypropyl Methylcellulose<\/li><li>Phthalimidoperoxycaproic Acid&nbsp;<\/li><li>PVM\/MA Copolymer<\/li><li>&nbsp;Glycerin&nbsp;<\/li><li>Aqua&nbsp;<\/li><li>Xanthan Gum<\/li><li>C12-15 Pareth-3&nbsp;<\/li><li>Menthol&nbsp;<\/li><li>Monosodium Citrate&nbsp;<\/li><li>Disodium EDTA&nbsp;<\/li><li>Sodium Hydroxide&nbsp;<\/li><li>CI 17200,&nbsp;<\/li><li>CI 42090<\/li><\/ul>",
+            "row_content": "<ul><li>Cellulose Gum<\/li><li>Hydroxypropyl Methylcellulose<\/li><li>Phthalimidoperoxycaproic Acid&nbsp;<\/li><li>PVM\/MA Copolymer<\/li><li>&nbsp;Glycerin&nbsp;<\/li><li>Aqua&nbsp;<\/li><li>Xanthan Gum<\/li><li>C12-15 Pareth-3&nbsp;<\/li><li>Menthol&nbsp;<\/li><li>Monosodium Citrate&nbsp;<\/li><li>Disodium EDTA&nbsp;<\/li><li>Sodium Hydroxide&nbsp;<\/li><li>CI 17200,&nbsp;<\/li><li>CI 42090<\/li><\/ul>",
             "page": ""
           }
         },
@@ -202,7 +201,7 @@
           "settings": {
             "heading": "Warnings & Precautions",
             "icon": "lightning_bolt",
-            "row_content": "<ul><li>For external use only.<\/li><li>Do not use on broken or sensitive gums.<\/li><li>Avoid contact with eyes. Rinse immediately with water if contact occurs.<\/li><li>Do not swallow the strips.<\/li><li>Do not eat, drink, smoke or sleep while wearing the strips.<\/li><li>Not recommended for pregnant women.<\/li><li>Not suitable for children under 14 years.<\/li><li>Discontinue use if irritation or discomfort occurs.<\/li><li>Keep out of reach of children.<\/li><li>Use only as directed and allow at least 1 month between treatment courses.<\/li><\/ul>",
+            "row_content": "<ul><li>For external use only.<\/li><li>Do not use on broken or sensitive gums.<\/li><li>Do not use the strips if you have mouth ulcers, gum injury, or after oral operations.<\/li><li>Avoid contact with eyes. If contact occurs, rinse with water immediately.<\/li><li>Not for use by children under 14 years.<\/li><li>Not recommended for pregnant women.<\/li><li>Do not swallow strips.<\/li><li>Do not smoke, vape, drink or sleep whilst using the strips.<\/li><li>Keep out of reach of children.<\/li><li>Use one pouch only once, then dispose of it after use.<\/li><li>Use as instructed and then pause for 1 month before beginning the next course.<\/li><\/ul>",
             "page": ""
           }
         },
@@ -211,7 +210,7 @@
           "settings": {
             "heading": "What's in the Box?",
             "icon": "box",
-            "row_content": "<ul><li>14 Individual Pouches<\/li><li>28 Whitening Strips (Upper & Lower)<\/li><\/ul>",
+            "row_content": "<ul><li>14 Individual Pouches<\/li><li>28 Whitening Strips in total (Upper & Lower)<br\/><br\/><\/li><\/ul>",
             "page": ""
           }
         }

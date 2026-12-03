@@ -45,7 +45,9 @@
   appearance: none;
 }
 
-/* Ring (default state) - thicker while its banner is open */
+
+/* Selected ring - hidden by default, shown only after the circle is clicked
+   (same 40px / 1px black ring as the theme's checked colour circles) */
 .le-swatch::before {
   content: '';
   position: absolute;
@@ -58,11 +60,36 @@
   border-radius: 50%;
   box-sizing: border-box;
   pointer-events: none;
-  transition: border-width 0.15s ease;
+  opacity: 0;
+  transition: opacity 0.15s ease;
 }
 
 .le-swatch.is-active::before {
-  border-width: 2px;
+  opacity: 1;
+}
+
+/* Only one ring at a time: while a Limited Edition circle is open, hide the
+   ring of the checked regular colour (class set by assets/limited-edition.js) */
+.product-form__input.le-has-active input[type='radio']:checked + label::before {
+  display: none !important;
+}
+
+
+/* 'swatch' display mode: "Colour: <edition name> ->" link revealed in the legend */
+.le-legend-link[hidden] {
+  display: none;
+}
+
+.le-legend-link__a {
+  margin-left: 0.6rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.le-legend-link__a:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* Overlay state: GIF / image / video on top of the gradient, clipped to the circle */

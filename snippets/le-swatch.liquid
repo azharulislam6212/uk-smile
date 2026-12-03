@@ -1,22 +1,23 @@
 {%- comment -%}
   Limited Edition swatch circle for the standard product page.
 
-  Display Mode (from the metaobject, passed as `mode`):
-    both (default) -> <button>: clicking shows the matching banner (le-banner with the
-                      same id) and hides any other Limited Edition banner.
-    swatch         -> <a>: clicking goes straight to the Redirect URL (no banner).
-
+  Always a toggle <button>. Clicking it reveals the element with id `target_id`
+  and hides any other open Limited Edition element in the same picker
+  (see assets/limited-edition.js):
+    both (default) -> target is the matching banner (le-banner).
+    swatch         -> target is the "Colour: <edition name> ->" link in the option
+                      legend; that link goes to the Redirect URL.
   States:
-    default  -> gradient circle (swatch colours) with ring
+
+    default  -> gradient circle (swatch colours), no ring
+    active   -> selected ring (as the theme's checked colours) while its target is shown
     overlay  -> `overlay_media` (GIF / image / video) shown on top of the circle.
                 When it shows is set by `overlay_trigger`:
-                  always (default) | hover | active (after the circle is clicked; 'both' mode)
+                  always (default) | hover | active (after the circle is clicked)
 
   Accepts:
     config     {Metaobject} limited_edition_config
-    target_id  {String} id of the banner this swatch opens ('both' mode)
-    href       {String} Redirect URL ('swatch' mode)
-    mode       {String} 'both' | 'swatch'
+    target_id  {String} id of the banner / legend link this swatch reveals
     label      {String} accessible name (edition name / variant title)
 {%- endcomment -%}
 {%- liquid
@@ -29,43 +30,21 @@
   unless le_s_trigger == 'hover' or le_s_trigger == 'active'
     assign le_s_trigger = 'always'
   endunless
-  assign le_s_link = false
-  if mode == 'swatch'
-    assign le_s_link = true
-    # A link circle is never "active" (it navigates), so show the overlay on hover instead
-    if le_s_trigger == 'active'
-      assign le_s_trigger = 'hover'
-    endif
-  endif
 -%}
-{%- if le_s_link -%}
-  <a
-    href="{{ href }}"
-    class="le-swatch{% if le_s_overlay != blank %} le-swatch--overlay-{{ le_s_trigger }}{% endif %}"
-    style="{{ le_s_vars | strip }}"
-    aria-label="{{ label | escape }}"
-    {% if le_s_overlay != blank %}data-le-overlay="{{ le_s_trigger }}"{% endif %}
-  >
-{%- else -%}
-  <button
-    type="button"
-    class="le-swatch{% if le_s_overlay != blank %} le-swatch--overlay-{{ le_s_trigger }}{% endif %}"
-    style="{{ le_s_vars | strip }}"
-    aria-label="{{ label | escape }}"
-    aria-controls="{{ target_id }}"
-    aria-expanded="false"
-    data-le-swatch="{{ target_id }}"
-    {% if le_s_overlay != blank %}data-le-overlay="{{ le_s_trigger }}"{% endif %}
-  >
-{%- endif -%}
+<button
+  type="button"
+  class="le-swatch{% if le_s_overlay != blank %} le-swatch--overlay-{{ le_s_trigger }}{% endif %}"
+  style="{{ le_s_vars | strip }}"
+  aria-label="{{ label | escape }}"
+  aria-controls="{{ target_id }}"
+  aria-expanded="false"
+  data-le-swatch="{{ target_id }}"
+  {% if le_s_overlay != blank %}data-le-overlay="{{ le_s_trigger }}"{% endif %}
+>
   {{- label | escape -}}
   {%- if le_s_overlay != blank -%}
     <span class="le-swatch__overlay" aria-hidden="true">
       {%- render 'le-media', media: le_s_overlay, width: 60 -%}
     </span>
   {%- endif -%}
-{%- if le_s_link -%}
-  </a>
-{%- else -%}
-  </button>
-{%- endif -%}
+</button>
