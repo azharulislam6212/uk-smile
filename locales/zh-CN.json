@@ -116,7 +116,9 @@
         "from_price_html": "来自 {{ price }}",
         "regular_price": "常规价格",
         "sale_price": "促销价",
-        "unit_price": "单价"
+        "unit_price": "单价",
+        "comp_value": "参考价值",
+        "pricing_policy": "定价政策"
       },
       "share": "分享此产品",
       "sold_out": "售罄",

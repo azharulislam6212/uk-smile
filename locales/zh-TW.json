@@ -116,7 +116,9 @@
         "from_price_html": "從 {{ price }} 起",
         "regular_price": "定價",
         "sale_price": "售價",
-        "unit_price": "單價"
+        "unit_price": "單價",
+        "comp_value": "參考價值",
+        "pricing_policy": "定價政策"
       },
       "share": "分享產品",
       "sold_out": "售罄",

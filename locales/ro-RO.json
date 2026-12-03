@@ -124,7 +124,9 @@
         "from_price_html": "Începând cu {{ price }}",
         "regular_price": "Preț obișnuit",
         "sale_price": "Preț redus",
-        "unit_price": "Preț unitar"
+        "unit_price": "Preț unitar",
+        "comp_value": "Valoare comparativă",
+        "pricing_policy": "Politica de prețuri"
       },
       "pickup_availability": {
         "view_store_info": "Vizualizați informațiile despre magazin",

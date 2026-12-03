@@ -116,7 +116,9 @@
         "from_price_html": "จาก {{ price }}",
         "regular_price": "ราคาปกติ",
         "sale_price": "ราคาช่วงลดราคา",
-        "unit_price": "ราคาต่อหน่วย"
+        "unit_price": "ราคาต่อหน่วย",
+        "comp_value": "มูลค่าเปรียบเทียบ",
+        "pricing_policy": "นโยบายราคา"
       },
       "share": "แชร์สินค้ารายการนี้",
       "sold_out": "ขายหมดแล้ว",

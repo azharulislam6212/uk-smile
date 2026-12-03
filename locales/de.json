@@ -116,7 +116,9 @@
         "from_price_html": "Von {{ price }}",
         "regular_price": "Normaler Preis",
         "sale_price": "Verkaufspreis",
-        "unit_price": "Grundpreis"
+        "unit_price": "Grundpreis",
+        "comp_value": "Vergleichswert",
+        "pricing_policy": "Preisrichtlinie"
       },
       "share": "Dieses Produkt teilen",
       "sold_out": "Ausverkauft",

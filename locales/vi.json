@@ -116,7 +116,9 @@
         "from_price_html": "Từ {{ price }}",
         "regular_price": "Giá thông thường",
         "sale_price": "Giá bán",
-        "unit_price": "Đơn giá"
+        "unit_price": "Đơn giá",
+        "comp_value": "Giá trị so sánh",
+        "pricing_policy": "Chính sách giá"
       },
       "share": "Chia sẻ sản phẩm này",
       "sold_out": "Đã bán hết",

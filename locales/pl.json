@@ -125,7 +125,9 @@
         "from_price_html": "Od {{ price }}",
         "regular_price": "Cena regularna",
         "sale_price": "Cena sprzedaży",
-        "unit_price": "Cena jednostkowa"
+        "unit_price": "Cena jednostkowa",
+        "comp_value": "Wartość porównawcza",
+        "pricing_policy": "Polityka cenowa"
       },
       "pickup_availability": {
         "view_store_info": "Wyświetl informacje o sklepie",

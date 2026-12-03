@@ -124,7 +124,9 @@
         "from_price_html": "Od {{ price }}",
         "regular_price": "Redovna cijena",
         "sale_price": "Prodajna cijena",
-        "unit_price": "Jedinična cijena"
+        "unit_price": "Jedinična cijena",
+        "comp_value": "Usporedna vrijednost",
+        "pricing_policy": "Politika cijena"
       },
       "pickup_availability": {
         "view_store_info": "Prikaži informacije o trgovini",

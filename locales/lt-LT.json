@@ -125,7 +125,9 @@
         "from_price_html": "Nuo {{ price }}",
         "regular_price": "Įprasta kaina",
         "sale_price": "Išpardavimo kaina",
-        "unit_price": "Vieneto kaina"
+        "unit_price": "Vieneto kaina",
+        "comp_value": "Palyginamoji vertė",
+        "pricing_policy": "Kainodaros politika"
       },
       "pickup_availability": {
         "view_store_info": "Žiūrėti parduotuvės informaciją",

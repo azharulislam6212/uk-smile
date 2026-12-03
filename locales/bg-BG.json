@@ -116,7 +116,9 @@
         "from_price_html": "От {{ price }}",
         "regular_price": "Обичайна цена",
         "sale_price": "Цена при разпродажба",
-        "unit_price": "Единична цена"
+        "unit_price": "Единична цена",
+        "comp_value": "Сравнителна стойност",
+        "pricing_policy": "Ценова политика"
       },
       "share": "Споделяне на този продукт",
       "unavailable": "Неналично",

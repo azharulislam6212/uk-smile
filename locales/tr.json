@@ -116,7 +116,9 @@
         "from_price_html": "Başlangıç fiyatı: {{ price }}",
         "regular_price": "Normal fiyat",
         "sale_price": "İndirimli fiyat",
-        "unit_price": "Birim fiyat"
+        "unit_price": "Birim fiyat",
+        "comp_value": "Karşılaştırma değeri",
+        "pricing_policy": "Fiyatlandırma politikası"
       },
       "share": "Bu ürünü paylaş",
       "sold_out": "Tükendi",

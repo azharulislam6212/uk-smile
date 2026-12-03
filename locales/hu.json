@@ -116,7 +116,9 @@
         "from_price_html": "Legalacsonyabb ár: {{ price }}",
         "regular_price": "Normál ár",
         "sale_price": "Akciós ár",
-        "unit_price": "Egységár"
+        "unit_price": "Egységár",
+        "comp_value": "Összehasonlító érték",
+        "pricing_policy": "Árazási szabályzat"
       },
       "share": "A termék megosztása",
       "sold_out": "Elfogyott",

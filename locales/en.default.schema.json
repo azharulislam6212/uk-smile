@@ -300,7 +300,8 @@
           "info": "Shows a \"Comp value\" link with a popup under the compare-at price on product pages. Only appears when the product has a compare-at price."
         },
         "pricing_policy_title": {
-          "label": "Popup heading"
+          "label": "Popup heading",
+          "info": "Leave blank to use the translated \"Pricing Policy\" text for each language."
         },
         "pricing_policy_content": {
           "label": "Popup content"

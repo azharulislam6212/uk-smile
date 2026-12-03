@@ -1183,7 +1183,7 @@
         "type": "text",
         "id": "pricing_policy_title",
         "label": "t:settings_schema.pricing_policy.settings.pricing_policy_title.label",
-        "default": "Pricing Policy",
+        "info": "t:settings_schema.pricing_policy.settings.pricing_policy_title.info",
         "visible_if": "{{ settings.enable_pricing_policy }}"
       },
       {

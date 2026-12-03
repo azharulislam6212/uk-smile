@@ -125,7 +125,9 @@
         "from_price_html": "От {{ price }}",
         "regular_price": "Обычная цена",
         "sale_price": "Цена со скидкой",
-        "unit_price": "Цена за единицу"
+        "unit_price": "Цена за единицу",
+        "comp_value": "Сравнительная стоимость",
+        "pricing_policy": "Ценовая политика"
       },
       "pickup_availability": {
         "view_store_info": "Сведения о магазине",

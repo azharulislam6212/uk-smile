@@ -125,7 +125,9 @@
         "from_price_html": "Od {{ price }}",
         "regular_price": "Redna cena",
         "sale_price": "Znižana cena",
-        "unit_price": "Cena na enoto"
+        "unit_price": "Cena na enoto",
+        "comp_value": "Primerjalna vrednost",
+        "pricing_policy": "Cenovna politika"
       },
       "pickup_availability": {
         "view_store_info": "Prikaži podatke o trgovini",

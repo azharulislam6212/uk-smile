@@ -116,7 +116,9 @@
         "from_price_html": "Alkaen {{ price }}",
         "regular_price": "Normaalihinta",
         "sale_price": "Myyntihinta",
-        "unit_price": "Yksikköhinta"
+        "unit_price": "Yksikköhinta",
+        "comp_value": "Vertailuarvo",
+        "pricing_policy": "Hinnoittelukäytäntö"
       },
       "share": "Jaa tämä tuote",
       "sold_out": "Loppuunmyyty",
