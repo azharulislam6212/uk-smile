@@ -83,6 +83,31 @@
         "id": "gradient_background_2",
         "type": "color_background",
         "label": "t:settings_schema.colors.settings.gradient_background_2.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.settings.header__price.content"
+      },
+      {
+        "type": "color",
+        "id": "colors_price_regular",
+        "default": "#FF0000",
+        "label": "t:settings_schema.colors.settings.colors_price_regular.label",
+        "info": "t:settings_schema.colors.settings.colors_price_regular.info"
+      },
+      {
+        "type": "color",
+        "id": "colors_price_sale",
+        "default": "#FF0000",
+        "label": "t:settings_schema.colors.settings.colors_price_sale.label",
+        "info": "t:settings_schema.colors.settings.colors_price_sale.info"
+      },
+      {
+        "type": "color",
+        "id": "colors_price_compare",
+        "default": "#4D4D4D",
+        "label": "t:settings_schema.colors.settings.colors_price_compare.label",
+        "info": "t:settings_schema.colors.settings.colors_price_compare.info"
       }
     ]
   },

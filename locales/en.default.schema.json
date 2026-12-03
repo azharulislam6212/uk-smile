@@ -131,6 +131,21 @@
         },
         "gradient_background_2": {
           "label": "Background 2 gradient"
+        },
+        "header__price": {
+          "content": "Price color"
+        },
+        "colors_price_regular": {
+          "label": "Regular price",
+          "info": "Used when a product is not on sale."
+        },
+        "colors_price_sale": {
+          "label": "Sale price",
+          "info": "Used for the discounted price when a product is on sale."
+        },
+        "colors_price_compare": {
+          "label": "Compare-at price",
+          "info": "Used for the crossed-out original price."
         }
       }
     },

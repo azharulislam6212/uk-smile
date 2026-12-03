@@ -1078,14 +1078,20 @@ li.list-payment__item img {
     font-weight: bold;
 }
 
-.card__information span.price-item.price-item--sale.price-item--last {
-  color: red;
-}
-
 .price .price-item {
   font-size: 22px;
-  color: red;
   font-weight: bold;
+}
+
+/* Price color (Theme settings > Colors) */
+.price .price__regular .price-item--regular {
+  color: var(--color-price-regular);
+}
+.price .price__sale .price-item--sale {
+  color: var(--color-price-sale);
+}
+.price.price--on-sale .price__sale .price-item--regular {
+  color: var(--color-price-compare);
 }
 .product__info-wrapper .price .price-item {
   font-size: 22px;
