@@ -7,6 +7,9 @@
  *    ('both' mode) or the "Colour: <name> ->" legend link ('swatch' mode) - and
  *    hides any other; clicking it again (or choosing a regular colour) hides it.
  *    The open swatch gets a thicker ring.
+ * 3. Opening a circle also selects its Limited Edition variant (gallery image,
+ *    variant id in the form + URL, price, button); closing it, or choosing a
+ *    regular colour, goes back to the regular variant.
  */
 
 
@@ -80,6 +83,35 @@
     });
   }
 
+  // 3. Opening a circle selects its Limited Edition variant through the theme's own
+  //    picker methods: gallery image, variant id (form + URL), price, button.
+  function selectVariant(picker, variant) {
+    if (!picker || !variant || typeof picker.updateMedia !== 'function') return;
+    picker.currentVariant = variant;
+    picker.toggleAddButton(true, '', false);
+    picker.updatePickupAvailability();
+    picker.removeErrorMessage();
+    picker.updateMedia();
+    picker.updateURL();
+    picker.updateVariantInput();
+    picker.renderProductInfo();
+    picker.updateShareUrl();
+  }
+
+  function selectLeVariant(swatch) {
+    var picker = swatch.closest('variant-radios, variant-selects');
+    var id = Number(swatch.getAttribute('data-le-variant-id'));
+    if (!picker || !id || typeof picker.getVariantData !== 'function') return;
+    var variant = picker.getVariantData().find(function (v) { return v.id === id; });
+    selectVariant(picker, variant);
+  }
+
+  // Back to the regular colour that is checked in the picker.
+  function restoreRegular(swatch) {
+    var picker = swatch.closest('variant-radios, variant-selects');
+    if (picker && swatch.hasAttribute('data-le-variant-id')) picker.onVariantChange();
+  }
+
   document.addEventListener('click', function (event) {
     var swatch = event.target.closest('[data-le-swatch]');
     if (!swatch) return;
@@ -88,6 +120,11 @@
     var open = !swatch.classList.contains('is-active');
     closeAll(scope, swatch);
     setActive(swatch, open);
+    if (open) {
+      selectLeVariant(swatch);
+    } else {
+      restoreRegular(swatch);
+    }
   });
 
   // Choosing a regular colour hides the Limited Edition banner.

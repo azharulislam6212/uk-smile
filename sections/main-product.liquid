@@ -617,7 +617,7 @@ You can learn more about this (and learn how to cleanly revert these changes) at
                                 endif
                               -%}
                               {%- unless le_display_mode == 'banner' -%}
-                                {%- render 'le-swatch', config: le_cfg, target_id: le_target_id, label: le_cfg_label -%}
+                                {%- render 'le-swatch', config: le_cfg, target_id: le_target_id, label: le_cfg_label, variant_id: le_match_id -%}
                               {%- endunless -%}
                             {%- endif -%}
                           {%- endfor -%}

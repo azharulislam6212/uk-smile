@@ -19,6 +19,8 @@
     config     {Metaobject} limited_edition_config
     target_id  {String} id of the banner / legend link this swatch reveals
     label      {String} accessible name (edition name / variant title)
+    variant_id {Number} the Limited Edition variant; opening the circle selects it
+               (gallery image, variant id in form + URL, price, button)
 {%- endcomment -%}
 {%- liquid
   capture le_s_vars
@@ -39,6 +41,7 @@
   aria-controls="{{ target_id }}"
   aria-expanded="false"
   data-le-swatch="{{ target_id }}"
+  {% if variant_id != blank and variant_id != 0 %}data-le-variant-id="{{ variant_id }}"{% endif %}
   {% if le_s_overlay != blank %}data-le-overlay="{{ le_s_trigger }}"{% endif %}
 >
   {{- label | escape -}}
