@@ -145,6 +145,8 @@ You can learn more about this (and learn how to cleanly revert these changes) at
         --card-shadow-blur-radius: {{ settings.card_shadow_blur | divided_by: 10.0 }}rem;
 
         --badge-corner-radius: {{ settings.badge_corner_radius | divided_by: 10.0 }}rem;
+        --sale-badge-background: {{ settings.sale_badge_background | default: '#EB001B' }};
+        --sale-badge-text: {{ settings.sale_badge_text | default: '#FFFFFF' }};
 
         --popup-border-width: {{ settings.popup_border_thickness }}px;
         --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }};

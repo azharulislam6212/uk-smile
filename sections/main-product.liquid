@@ -364,7 +364,7 @@ You can learn more about this (and learn how to cleanly revert these changes) at
         </span> <a href="#judgeme_product_reviews" style="color: black;"><span class="jdgm-prev-badge__text"> {{ product.metafields.reviews.rating.value | split: " " | first | plus: 0 | round: 2 }} out of</span> <span style='text-decoration: underline'>{{ product.metafields.reviews.rating_count }} Reviews</span></a> </div>
       </div> {% endcomment %}
           {%- when 'price' -%}
-            <div class="no-js-hidden" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+            <div class="no-js-hidden price-block price-block--{{ block.settings.alignment | default: 'right' }}" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
               {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large', pricing_policy_modal: pricing_policy_modal_id -%}
             </div>
             {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
@@ -1036,7 +1036,30 @@ You can learn more about this (and learn how to cleanly revert these changes) at
     {
       "type": "price",
       "name": "t:sections.main-product.blocks.price.name",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.main-product.blocks.price.settings.alignment.options__1.label"
+            },
+            {
+              "value": "center",
+              "label": "t:sections.main-product.blocks.price.settings.alignment.options__2.label"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.main-product.blocks.price.settings.alignment.options__3.label"
+            }
+          ],
+          "default": "right",
+          "label": "t:sections.main-product.blocks.price.settings.alignment.label",
+          "info": "t:sections.main-product.blocks.price.settings.alignment.info"
+        }
+      ]
     },
     {
       "type": "quantity_selector",

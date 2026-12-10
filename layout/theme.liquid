@@ -117,7 +117,7 @@ You can learn more about this (and learn how to cleanly revert these changes) at
         --payment-terms-background-color: {{ settings.colors_background_1 }};
         --color-price-regular: {{ settings.colors_price_regular | default: '#FF0000' }};
         --color-price-sale: {{ settings.colors_price_sale | default: '#FF0000' }};
-        --color-price-compare: {{ settings.colors_price_compare | default: '#4D4D4D' }};
+        --color-price-compare: {{ settings.colors_price_compare | default: '#686868' }};
 
         --gradient-base-background-1: {% if settings.gradient_background_1 != blank %}{{ settings.gradient_background_1 }}{% else %}{{ settings.colors_background_1 }}{% endif %};
         --gradient-base-background-2: {% if settings.gradient_background_2 != blank %}{{ settings.gradient_background_2 }}{% else %}{{ settings.colors_background_2 }}{% endif %};
@@ -148,6 +148,8 @@ You can learn more about this (and learn how to cleanly revert these changes) at
         --card-shadow-blur-radius: {{ settings.card_shadow_blur | divided_by: 10.0 }}rem;
 
         --badge-corner-radius: {{ settings.badge_corner_radius | divided_by: 10.0 }}rem;
+        --sale-badge-background: {{ settings.sale_badge_background | default: '#EB001B' }};
+        --sale-badge-text: {{ settings.sale_badge_text | default: '#FFFFFF' }};
 
         --popup-border-width: {{ settings.popup_border_thickness }}px;
         --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }};

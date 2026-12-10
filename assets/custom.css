@@ -1097,6 +1097,203 @@ li.list-payment__item img {
   font-size: 22px;
 }
 
+/* Price layout: bold price, compare-at price (and "Comp value") stacked on its right */
+.price.price--on-sale .price__sale {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+.price .price__sale .price-item {
+  margin: 0;
+}
+.price .price__compare {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  line-height: 1;
+}
+.price.price--on-sale .price__compare .price-item--regular {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 0;
+  text-decoration-thickness: 1px;
+}
+.price .price__compare .pricing-policy__button {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  font-size: 14px;
+  line-height: 1;
+  gap: 0.4rem;
+  color: var(--color-price-compare);
+}
+.price .price__compare .pricing-policy__button:hover {
+  color: var(--color-price-compare);
+  opacity: 0.75;
+}
+
+/* Product page price */
+.product__info-wrapper .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+.product__info-wrapper .price .price-item--sale,
+.product__info-wrapper .price .price__regular .price-item--regular {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+.product__info-wrapper .price.price--on-sale .price__sale {
+  gap: 0.4rem 1rem;
+}
+.product__info-wrapper .price.price--on-sale .price__compare .price-item--regular {
+  font-size: 24px;
+}
+.product__info-wrapper .price .price__compare .pricing-policy__button {
+  font-size: 12px;
+}
+@media screen and (min-width: 750px) {
+  .product__info-wrapper .price .price-item--sale,
+  .product__info-wrapper .price .price__regular .price-item--regular {
+    font-size: 30px;
+  }
+  .product__info-wrapper .price.price--on-sale .price__compare .price-item--regular {
+    font-size: 24px;
+  }
+  .product__info-wrapper .price .price__compare .pricing-policy__button {
+    font-size: 12px;
+  }
+}
+
+/* Product page, on sale: price + compare-at side by side (same size), Sale badge on the right,
+   "Comp value" on its own line below (position: Price block > Comp value alignment) */
+.product__info-wrapper .price.price--on-sale {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-auto-columns: auto;
+  justify-content: start;
+  align-items: baseline;
+  gap: 0 10px; /* design: 10px price -> compare-at, 12px compare-at -> badge */
+}
+.product__info-wrapper .price.price--on-sale .price__container,
+.product__info-wrapper .price.price--on-sale .price__sale,
+.product__info-wrapper .price.price--on-sale .price__compare {
+  display: contents;
+}
+.product__info-wrapper .price.price--on-sale .price-item--sale {
+  grid-column: 1;
+  grid-row: 1;
+  line-height: 1;
+}
+.product__info-wrapper .price.price--on-sale .price__compare .price-item--regular {
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration-thickness: 2px;
+}
+.product__info-wrapper .price.price--on-sale .price__badge-sale,
+.product__info-wrapper .price.price--on-sale .price__badge-sold-out {
+  grid-row: 1;
+  align-self: center;
+  justify-self: start;
+  margin-block: -1rem; /* badge never makes the price row taller */
+  margin-left: 2px;
+}
+.product__info-wrapper .price.price--on-sale .pricing-policy__opener {
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: start;
+  margin-top: -0.4rem; /* pulls up into the empty space under the price digits */
+  width: 0; /* "Comp value" must not widen the price column */
+  white-space: nowrap;
+}
+/* Comp value alignment: Center = both prices 24px, "Comp value" centered under both */
+.product__info-wrapper .price-block--center .price.price--on-sale .pricing-policy__opener {
+  grid-column: 1 / span 2;
+  justify-self: center;
+  width: auto;
+}
+
+/* Comp value alignment: Left / Right = the price on that side becomes a two-line
+   stack (price + "Comp value" right under it, no gap). Right: compare-at 18px; Left: both 24px.
+   Price, stack and badge are vertically centered. */
+.product__info-wrapper .price-block--left .price.price--has-comp-value,
+.product__info-wrapper .price-block--right .price.price--has-comp-value {
+  align-items: center;
+}
+.product__info-wrapper .price-block--left .price.price--has-comp-value .pricing-policy__opener,
+.product__info-wrapper .price-block--right .price.price--has-comp-value .pricing-policy__opener {
+  width: auto;
+  margin-top: -2px;
+  align-self: start;
+}
+.product__info-wrapper .price-block--left .price.price--has-comp-value .price__badge-sale,
+.product__info-wrapper .price-block--left .price.price--has-comp-value .price__badge-sold-out,
+.product__info-wrapper .price-block--right .price.price--has-comp-value .price__badge-sale,
+.product__info-wrapper .price-block--right .price.price--has-comp-value .price__badge-sold-out {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  margin-block: 0;
+}
+
+/* Right: big price | 18px compare-at over "Comp value" | badge */
+.product__info-wrapper .price-block--right .price.price--has-comp-value .price-item--sale {
+  grid-row: 1 / span 2;
+}
+.product__info-wrapper .price-block--right .price.price--has-comp-value .price__compare .price-item--regular {
+  font-size: 18px;
+  text-decoration-thickness: 1px;
+  align-self: end;
+}
+.product__info-wrapper .price-block--right .price.price--has-comp-value .pricing-policy__opener {
+  grid-column: 2;
+}
+
+/* Left: 30px price over "Comp value" | 24px compare-at | badge */
+.product__info-wrapper .price-block--left .price.price--has-comp-value .price-item--sale {
+  font-size: 30px;
+  align-self: end;
+}
+.product__info-wrapper .price-block--left .price.price--has-comp-value .price__compare .price-item--regular {
+  grid-row: 1 / span 2;
+}
+.product__info-wrapper .price-block--left .price.price--has-comp-value .pricing-policy__opener {
+  grid-column: 1;
+}
+.product__info-wrapper .price.price--on-sale .unit-price {
+  grid-row: 3;
+  grid-column: 1 / -1;
+}
+
+/* Sale badge (Theme settings > Badges: background + text color) */
+.badge.badge--sale {
+  background-color: var(--sale-badge-background, #EB001B);
+  border-color: var(--sale-badge-background, #EB001B);
+  color: var(--sale-badge-text, #FFFFFF);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 0.65rem 1rem;
+}
+.price .badge.badge--sale {
+  vertical-align: middle;
+}
+@media screen and (max-width: 749px) {
+  .card .badge.badge--sale {
+    font-size: 1.4rem;
+    padding: 0.55rem 0.9rem;
+  }
+}
+
 .custom-payment {
     padding:10px 0;
     margin: 0 !important;
@@ -1266,4 +1463,27 @@ li.list-payment__item img {
   left: 15px;
   top: -20px;
 }
+}
+
+/* Product page: 5px space below the Price block */
+.product__info-container > .price-block {
+  margin-bottom: 5px;
+}
+.product__info-container > .price-block + *:not(.product__tax) {
+  margin-top: 5px;
+}
+
+/* Product page: "Sold out" as a real badge (same size/shape as Sale; colors from
+   Theme settings > Badges > Sold out badge color scheme), centered with the prices */
+.product__info-wrapper .price.price--sold-out .price__badge-sold-out {
+  background-color: rgb(var(--color-badge-background));
+  border-color: rgba(var(--color-badge-border), var(--alpha-badge-border));
+  color: rgb(var(--color-foreground));
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 0.65rem 1rem;
+  align-self: center;
+  white-space: nowrap;
 }

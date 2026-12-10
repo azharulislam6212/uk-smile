@@ -6,7 +6,7 @@
     - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
     - show_badges: {Boolean} Renders 'Sale' and 'Sold Out' tags if the product matches the condition (optional)
     - price_class: {String} Adds a price class to the price element (optional)
-    - pricing_policy_modal: {String} ID of the Pricing Policy modal. When set, renders the "Comp value" trigger on its own line under the price (optional)
+    - pricing_policy_modal: {String} ID of the Pricing Policy modal. When set, renders the "Comp value" trigger under the compare-at price (optional)
 
     Usage:
     {% render 'price', product: product %}
@@ -36,7 +36,8 @@
   {%- if available == false %} price--sold-out {% endif -%}
   {%- if compare_at_price > price %} price--on-sale {% endif -%}
   {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
-  {%- if show_badges %} price--show-badge{% endif -%}">
+  {%- if show_badges %} price--show-badge{% endif -%}
+  {%- if pricing_policy_modal != blank and settings.enable_pricing_policy and compare_at_price > price %} price--has-comp-value{% endif -%}">
   <div class="price__container">
     {%- comment -%}
       Explanation of description list:
@@ -55,26 +56,28 @@
         <span class="price-item price-item--sale price-item--last">
           {{ money_price }}
         </span>
-        <s class="price-item price-item--regular">
-          {% if settings.currency_code_enabled %}
-            {{ compare_at_price | money_with_currency }}
-          {% else %}
-            {{ compare_at_price | money }}
-          {% endif %}
-        </s>
+        <div class="price__compare">
+          <s class="price-item price-item--regular">
+            {% if settings.currency_code_enabled %}
+              {{ compare_at_price | money_with_currency }}
+            {% else %}
+              {{ compare_at_price | money }}
+            {% endif %}
+          </s>
+          {%- if pricing_policy_modal != blank and settings.enable_pricing_policy and compare_at_price > price -%}
+            <modal-opener class="pricing-policy__opener no-js-hidden" data-modal="#{{ pricing_policy_modal }}">
+              <button type="button" class="pricing-policy__button" aria-haspopup="dialog">
+                {{- 'products.product.price.comp_value' | t -}}
+                <svg class="pricing-policy__icon" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="7.25" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M8 7v4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="8" cy="4.75" r="0.9" fill="currentColor"/>
+                </svg>
+              </button>
+            </modal-opener>
+          {%- endif -%}
+        </div>
     </div>
-    {%- if pricing_policy_modal != blank and settings.enable_pricing_policy and compare_at_price > price -%}
-      <modal-opener class="pricing-policy__opener no-js-hidden" data-modal="#{{ pricing_policy_modal }}">
-        <button type="button" class="pricing-policy__button" aria-haspopup="dialog">
-          {{- 'products.product.price.comp_value' | t -}}
-          <svg class="pricing-policy__icon" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <circle cx="8" cy="8" r="7.25" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M8 7v4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="4.75" r="0.9" fill="currentColor"/>
-          </svg>
-        </button>
-      </modal-opener>
-    {%- endif -%}
     <small class="unit-price caption{% if product.selected_or_first_available_variant.unit_price_measurement == nil %} hidden{% endif %}">
       <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
       <span class="price-item price-item--last">
@@ -91,7 +94,7 @@
     </small>
   </div>
   {%- if show_badges -%}
-    <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+    <span class="badge badge--sale price__badge-sale">
       {{ 'products.product.on_sale' | t }}
     </span>
 

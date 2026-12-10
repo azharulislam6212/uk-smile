@@ -81,6 +81,12 @@
         "sale_badge_color_scheme": {
           "label": "Sale badge color scheme"
         },
+        "sale_badge_background": {
+          "label": "Sale badge background"
+        },
+        "sale_badge_text": {
+          "label": "Sale badge text"
+        },
         "sold_out_badge_color_scheme": {
           "label": "Sold out badge color scheme"
         }
@@ -1588,7 +1594,22 @@
           "name": "Title"
         },
         "price": {
-          "name": "Price"
+          "name": "Price",
+          "settings": {
+            "alignment": {
+              "label": "Comp value alignment",
+              "info": "Position of the \"Comp value\" link under the prices: Left = under the price, Center = between both prices, Right = under the compare-at price.",
+              "options__1": {
+                "label": "Left"
+              },
+              "options__2": {
+                "label": "Center"
+              },
+              "options__3": {
+                "label": "Right"
+              }
+            }
+          }
         },
         "quantity_selector": {
           "name": "Quantity selector"

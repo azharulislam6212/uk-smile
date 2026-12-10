@@ -124,28 +124,106 @@
   flex-shrink: 0;
 }
 
-/* Pricing Policy popup: compact version of the product popup */
+/* Pricing Policy popup (design: Pop-up.svg): 25% black overlay, white 732px card
+   with 25px corners, centered on screen, navy text, close X top right */
+.pricing-policy-modal {
+  background: rgba(0, 0, 0, 0.25);
+}
+
 .pricing-policy-modal .product-popup-modal__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  width: calc(100% - 3rem);
+  max-width: 732px;
   height: auto;
-  max-height: 80vh;
-  max-width: 70rem;
-  padding: 1rem 3rem 3rem;
+  min-height: 0;
+  max-height: calc(100vh - 4rem);
+  max-height: calc(100dvh - 4rem);
+  overflow: auto;
+  padding: 56px 24px 40px;
+  border: 0;
+  border-radius: 25px;
+  background-color: #ffffff;
+  color: #0e1b4d;
+  font-family: var(--font-body-family);
+}
+
+@media screen and (min-width: 750px) {
+  .pricing-policy-modal .product-popup-modal__content {
+    width: calc(100% - 6rem);
+    min-height: 377px;
+    padding: 67px 63px 63px;
+  }
 }
 
 .pricing-policy-modal .product-popup-modal__toggle {
-  margin: 1.5rem 0 -4rem auto;
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  margin: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: #0e1b4d;
+  cursor: pointer;
+}
+
+.pricing-policy-modal .product-popup-modal__toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Bolder X, as in the design */
+.pricing-policy-modal .product-popup-modal__toggle .icon path {
+  stroke: currentColor;
+  stroke-width: 0.8px;
+}
+
+.pricing-policy-modal .product-popup-modal__toggle:hover {
+  color: #0e1b4d;
+  opacity: 0.7;
+}
+
+.pricing-policy-modal .product-popup-modal__content-info {
+  padding-right: 0;
 }
 
 .pricing-policy-modal .product-popup-modal__content-info > .h2 {
-  margin: 2.2rem 5rem 2rem 0;
+  margin: 0 0 25px;
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: 0;
+  color: #0e1b4d;
+}
+
+.pricing-policy-modal .rte,
+.pricing-policy-modal .rte p {
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: 0;
+  color: #0e1b4d;
 }
 
 .pricing-policy-modal .rte p {
-  color: rgba(var(--color-foreground), 0.75);
+  margin: 0 0 25px;
+}
+
+.pricing-policy-modal .rte > :last-child {
+  margin-bottom: 0;
 }
 
 .pricing-policy-modal .rte strong {
-  color: rgb(var(--color-foreground));
+  font-weight: 700;
+  color: #0e1b4d;
 }
 
 /* Pricing Policy popup: smooth open/close */
@@ -158,12 +236,12 @@
 }
 
 .pricing-policy-modal .product-popup-modal__content {
-  transform: translateX(-50%) translateY(2rem) scale(0.97);
+  transform: translate(-50%, calc(-50% + 2rem)) scale(0.97);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .pricing-policy-modal[open] .product-popup-modal__content {
-  transform: translateX(-50%) translateY(0) scale(1);
+  transform: translate(-50%, -50%) scale(1);
 }
 
 /* Keep the page from shifting sideways when the scrollbar is hidden */

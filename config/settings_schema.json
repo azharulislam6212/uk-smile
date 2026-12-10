@@ -105,7 +105,7 @@
       {
         "type": "color",
         "id": "colors_price_compare",
-        "default": "#4D4D4D",
+        "default": "#686868",
         "label": "t:settings_schema.colors.settings.colors_price_compare.label",
         "info": "t:settings_schema.colors.settings.colors_price_compare.info"
       }
@@ -975,30 +975,22 @@
         "id": "badge_corner_radius",
         "min": 0,
         "max": 40,
-        "step": 2,
+        "step": 1,
         "unit": "px",
         "label": "t:settings_schema.global.settings.corner_radius.label",
-        "default": 40
+        "default": 5
       },
       {
-        "type": "select",
-        "id": "sale_badge_color_scheme",
-        "options": [
-          {
-            "value": "accent-1",
-            "label": "t:sections.all.colors.accent_1.label"
-          },
-          {
-            "value": "accent-2",
-            "label": "t:sections.all.colors.accent_2.label"
-          },
-          {
-            "value": "background-2",
-            "label": "t:sections.all.colors.background_2.label"
-          }
-        ],
-        "default": "accent-2",
-        "label": "t:settings_schema.badges.settings.sale_badge_color_scheme.label"
+        "type": "color",
+        "id": "sale_badge_background",
+        "default": "#EB001B",
+        "label": "t:settings_schema.badges.settings.sale_badge_background.label"
+      },
+      {
+        "type": "color",
+        "id": "sale_badge_text",
+        "default": "#FFFFFF",
+        "label": "t:settings_schema.badges.settings.sale_badge_text.label"
       },
       {
         "type": "select",
