@@ -289,6 +289,7 @@
       "blocks": {
         "ai_gen_block_6dc475c_deCBcy": {
           "type": "ai_gen_block_6dc475c",
+          "disabled": true,
           "settings": {
             "first_text": "\"Fantastic",
             "gradient_text": "Flosser",
@@ -297,7 +298,7 @@
             "gradient_color_1": "#536cae",
             "gradient_color_2": "#00a5d4",
             "gradient_color_3": "#00a5d4",
-            "logo_image": "shopify:\/\/shop_images\/Untitled_528_x_95_px.png",
+            "logo_image": "shopify:\/\/shop_images\/Untitled_528_x_95_px_bed9c88e-a56f-4287-a841-851193172339.png",
             "logo_width_desktop": 200,
             "logo_width_mobile": 150,
             "section_link": "",

@@ -17,7 +17,6 @@
         },
         "judge_me_reviews_preview_badge_TUwHBn": {
           "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/preview_badge\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "disabled": true,
           "settings": {}
         },
         "price": {
@@ -84,7 +83,9 @@
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "button"
+            "picker_type": "button",
+            "le_show_swatch": true,
+            "le_dedicated_banner": true
           }
         },
         "quantity_selector": {
@@ -189,7 +190,7 @@
           "settings": {
             "heading": "Benefits",
             "icon": "lightning_bolt",
-            "row_content": "<p>✔ Remove and prevent all types of stains & yellow teeth.<\/p><p>✔  Effectively eliminate the damage on teeth from coffee, wine, and more for a pristine smile.<\/p><p>✔ Get teeth dentist-smooth & squeaky clean.<\/p><p>✔ Achieve a dentist-approved, ultra-smooth, and fresh-clean feeling for your teeth.<\/p><p>✔ Gentle on enamel and gums, with no abrasiveness.<\/p><p>✔ Recognised as the top Teeth Whitener of 2023!<\/p><p>✔ Safe & natural ingredients for peace of mind<\/p><p>✔ Enjoy a 6-month supply of whitening per container.<\/p><p>✔ Achieve a noticeably brighter smile in just a few uses<\/p>",
+            "row_content": "<p>✔ Remove and prevent all types of stains & yellow teeth.<\/p><p>✔ &nbsp;Effectively eliminate the damage on teeth from coffee, wine, and more for a pristine smile.<\/p><p>✔ Get teeth dentist-smooth & squeaky clean.<\/p><p>✔ Achieve a dentist-approved, ultra-smooth, and fresh-clean feeling for your teeth.<\/p><p>✔ Gentle on enamel and gums, with no abrasiveness.<\/p><p>✔ Recognised as the top Teeth Whitener of 2023!<\/p><p>✔ Safe & natural ingredients for peace of mind<\/p><p>✔ Enjoy a 4 weeks supply of whitening per container.<\/p><p>✔ Achieve a noticeably brighter smile in just a few uses<\/p>",
             "page": ""
           }
         },

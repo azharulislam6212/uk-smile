@@ -27,7 +27,7 @@
           "type": "methods",
           "settings": {
             "clearpay_img": "shopify:\/\/shop_images\/CP_logo.png",
-            "clearpay_text": "Or 4 interest-free payments of £5.00 with",
+            "clearpay_text": "Or 4 interest-free payments of £12.5 with",
             "klarna_img": "shopify:\/\/shop_images\/klarna.png",
             "klarna_text": "Or pay later, get it tomorrow with"
           }
@@ -82,7 +82,9 @@
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "button"
+            "picker_type": "button",
+            "le_show_swatch": true,
+            "le_dedicated_banner": true
           }
         },
         "quantity_selector": {
