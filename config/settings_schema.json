@@ -1190,7 +1190,7 @@
         "type": "richtext",
         "id": "pricing_policy_content",
         "label": "t:settings_schema.pricing_policy.settings.pricing_policy_content.label",
-        "default": "<p><strong>Comparable Value</strong></p><p>Comp value represents the price that we, or other retailers, have offered for the product or the estimated market price for comparable products elsewhere. As prices often fluctuate, we cannot guarantee that the comp value price reflects the prevailing market price at any given time.</p>",
+        "default": "<p><strong>Comparable Value<\/strong><\/p><p>Comp value represents the price that we, or other retailers, have offered for the product or the estimated market price for comparable products elsewhere. As prices often fluctuate, we cannot guarantee that the comp value price reflects the prevailing market price at any given time.<\/p>",
         "visible_if": "{{ settings.enable_pricing_policy }}"
       }
     ]

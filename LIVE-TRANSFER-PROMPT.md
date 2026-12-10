@@ -1,0 +1,79 @@
+# Prompt: Move Price Color + Pricing Policy to the LIVE theme (safely)
+
+Use this when the features are already built and tested in a development theme / this repo, and you now want the same changes on the store's **live (published) theme**.
+
+Keep `PRICE-FEATURES-PROMPT.md` next to this file. It has the full implementation details and code.
+
+Copy everything below the line into Claude Code, opened in an **empty new folder** (not inside the development theme folder).
+
+---
+
+I want to move two finished features (Price color + Pricing Policy "Comp value" popup) to my store's **live theme** without breaking anything. The full spec and code are in `PRICE-FEATURES-PROMPT.md` (I'll give you its path). Follow these steps exactly and ask me before any step that changes the store.
+
+## Safety rules (must follow)
+- **Never push to the live theme directly.** Work on a copy, I preview it, then I publish.
+- **Never push the whole theme folder**, and never push `config/settings_data.json` or `templates/*.json`. Those hold the merchant's current settings and page content, and apps (GemPages, Judge.me, pre-order apps, etc.) change them on the live store. Overwriting them loses data.
+- **Do not overwrite files with the development versions.** The live theme's files may be different (edited in the admin or by apps). Apply only the needed edits on top of the live files.
+- Push only the specific files you changed, using `--only`.
+- Do not commit or publish anything without asking me.
+
+## Step 1: Back up and get the live theme
+1. Run `shopify theme list` (log in with `shopify auth login` / `--store <store>.myshopify.com` if needed) and show me the live theme name and ID.
+2. Tell me to make a backup: **Online Store → Themes → live theme → ⋯ → Duplicate**. Wait for me to confirm. This duplicate is also the safe copy we will work on.
+3. After I confirm, run `shopify theme list` again, find the new duplicate (unpublished) and confirm its ID with me.
+4. Pull it into this folder: `shopify theme pull --theme <DUPLICATE_ID>`.
+5. Run `git init`, then commit everything as "Live theme before price features", so every change can be reviewed with `git diff`.
+
+## Step 2: Check what already exists
+- Search the pulled theme for `colors_price_regular`, `enable_pricing_policy`, `comp_value`, `pricing-policy`. If anything is already there, tell me and only add what is missing. Never add duplicate settings: Shopify rejects `settings_schema.json` with duplicate ids.
+- Inspect the theme's structure as described in the "Before you start" section of `PRICE-FEATURES-PROMPT.md`.
+
+## Step 3: Apply the features
+Implement both features exactly as described in `PRICE-FEATURES-PROMPT.md`, editing the live files in place. Expected files:
+
+| File | Change |
+|---|---|
+| `config/settings_schema.json` | "Price color" header + 3 color settings in Colors; new "Pricing Policy" group |
+| `locales/en.default.schema.json` | English labels for the new settings |
+| `layout/theme.liquid` | 3 CSS variables in `:root` |
+| `assets/custom.css` (or wherever price colors are hardcoded) | remove hardcoded price colors, add the 3 color rules |
+| `assets/component-price.css` | Comp value link, popup, and smooth animation styles |
+| `snippets/price.liquid` | `pricing_policy_modal` parameter + "Comp value" trigger on its own line under the price, left-aligned (after `.price__sale`, inside `.price__container`) |
+| `sections/main-product.liquid` | show/hide logic at top, pass modal id to price snippet, popup markup |
+| `locales/*.json` (storefront, all languages) | `comp_value` and `pricing_policy` under `products.product.price` |
+
+Important for the live store:
+- Choose the price color defaults so the live store looks **exactly the same** as now. Look at the live CSS to find the current regular, sale, and compare-at colors.
+- Keep each file's existing formatting and line endings.
+- Validate all touched JSON files, run `shopify theme check`, and report new errors only.
+- Show me `git diff --stat` and a short summary.
+
+## Step 4: Push to the duplicate only
+After I approve, push only the changed files to the **duplicate** theme (not live):
+```
+shopify theme push --theme <DUPLICATE_ID> --only config/settings_schema.json --only locales/en.default.schema.json --only layout/theme.liquid --only assets/custom.css --only assets/component-price.css --only snippets/price.liquid --only sections/main-product.liquid --only "locales/*.json"
+```
+(Adjust the list to the files actually changed. Make sure `config/settings_data.json` and `templates/` are NOT included.)
+
+Then give me the preview link (`shopify theme list` or the share URL from the push output).
+
+## Step 5: I test the preview
+Give me this checklist:
+1. In the duplicate's Theme Editor → Theme settings → **Colors** → "Price color": change each color and check the product page / collection prices.
+2. Theme settings → **Pricing Policy**: turn on "Enable Pricing Policy", check the heading and content fields appear, save.
+3. Product with a compare-at price: "Comp value ⓘ" shows on its own line under the price, left-aligned with the sale price; popup opens and closes smoothly; Esc and clicking outside close it; the page doesn't shift.
+4. Variant without a compare-at price: the link disappears. Switch back: it reappears.
+5. Product with no compare-at price: no link.
+6. Turn the setting off: no link anywhere.
+7. Change the store language / market: "Comp value" and "Pricing Policy" are translated.
+8. Check mobile.
+
+## Step 6: Go live
+When I confirm everything works, explain the two options and let me choose:
+- **A (recommended): Publish the duplicate.** Online Store → Themes → duplicate → **Publish**. Before that, compare the live theme's last-modified time with when we duplicated it. If the live theme was edited after the duplicate was made (settings, apps, content), re-sync those changes first or use option B.
+- **B: Push the same files to the live theme.** Only if I explicitly say so: run the same `shopify theme push --only ...` command with `--theme <LIVE_ID>`, which applies only these files and keeps live settings and templates. Then re-check the live product page.
+
+After going live, remind me to:
+- Turn on **Enable Pricing Policy** and set the price colors in the live Theme Editor if they were set only on the duplicate (settings live in `settings_data.json`, which we did not push). With option A they come along automatically.
+- Translate the popup's rich text content with Shopify **Translate & Adapt** if needed (locale files only cover "Comp value" and the heading).
+- Keep the backup theme for a few days before deleting it.

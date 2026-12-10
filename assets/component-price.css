@@ -94,14 +94,7 @@
   color: rgba(var(--color-foreground), 0.7);
 }
 
-/* Pricing Policy: "Comp value" trigger under the compare-at price */
-.price__compare {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  vertical-align: top;
-}
-
+/* Pricing Policy: "Comp value" trigger on its own line, left-aligned under the price */
 .pricing-policy__opener {
   display: block;
 }

@@ -297,7 +297,7 @@
       "settings": {
         "enable_pricing_policy": {
           "label": "Enable Pricing Policy",
-          "info": "Shows a \"Comp value\" link with a popup under the compare-at price on product pages. Only appears when the product has a compare-at price."
+          "info": "Shows a \"Comp value\" link with a popup under the price on product pages. Only appears when the product has a compare-at price."
         },
         "pricing_policy_title": {
           "label": "Popup heading",
