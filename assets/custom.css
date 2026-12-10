@@ -1465,12 +1465,18 @@ li.list-payment__item img {
 }
 }
 
-/* Product page: 5px space below the Price block */
+/* Product page: 15px space below the Price block, so the button/app content
+   under it (e.g. "Notify me when available") never overlaps the prices */
 .product__info-container > .price-block {
-  margin-bottom: 5px;
+  margin-bottom: 15px;
 }
 .product__info-container > .price-block + *:not(.product__tax) {
-  margin-top: 5px;
+  margin-top: 15px;
+}
+/* Dawn pulls the tax note up with -1.4rem, which also pulls everything after it
+   over the price; keep it just under the price instead */
+.product__info-container > .price-block + .product__tax {
+  margin-top: -10px;
 }
 
 /* Product page: "Sold out" as a real badge (same size/shape as Sale; colors from

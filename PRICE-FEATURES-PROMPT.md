@@ -406,10 +406,13 @@ CSS (custom stylesheet, after the Feature 3 rules):
 .product__info-wrapper .price-block--left .price.price--has-comp-value .price__compare .price-item--regular { grid-row: 1 / span 2; }
 .product__info-wrapper .price-block--left .price.price--has-comp-value .pricing-policy__opener { grid-column: 1; }
 
-/* Product page: 5px space below the Price block (Dawn gives every info block margin: 10px 0).
-   The tax note keeps its own negative margin. */
-.product__info-container > .price-block { margin-bottom: 5px; }
-.product__info-container > .price-block + *:not(.product__tax) { margin-top: 5px; }
+/* Product page: 15px space below the Price block (Dawn gives every info block margin: 10px 0),
+   so the button/app content under it (e.g. a "Notify me when available" button) never overlaps the prices. */
+.product__info-container > .price-block { margin-bottom: 15px; }
+.product__info-container > .price-block + *:not(.product__tax) { margin-top: 15px; }
+/* Dawn pulls the tax note up with -1.4rem, which also pulls everything after it over the price;
+   keep it just under the price instead. */
+.product__info-container > .price-block + .product__tax { margin-top: -10px; }
 ```
 If the theme's product info container isn't `.product__info-container`, use its own class.
 

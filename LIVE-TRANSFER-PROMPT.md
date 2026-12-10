@@ -71,6 +71,7 @@ Give me this checklist:
 4d. Collection / home product cards: bold sale price, smaller compare-at price on its right, red Sale badge.
 4f. Sold-out product (or variant) on the product page: "Sold out" shows as a solid badge (Sold out badge color scheme) next to the prices, vertically centered, same size as the Sale badge.
 4g. Click "Comp value": a dark see-through overlay (25% black) covers the page and the popup opens in the **middle of the screen** (desktop and mobile): white card, rounded corners, navy "Pricing Policy" title, content below, bold X top right. X, Esc and clicking the overlay close it.
+4h. Sold-out product with a "Notify me when available" button (or any app block under the price): there is about 15px of space between the prices / "Comp value" and the next element; nothing overlaps the price. The tax note (if shown) sits just under the price.
 5. Product with no compare-at price: no link.
 6. Turn the setting off: no link anywhere.
 7. Change the store language / market: "Comp value" and "Pricing Policy" are translated.
