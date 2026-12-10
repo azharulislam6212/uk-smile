@@ -56,6 +56,7 @@ Add a new group **Pricing Policy** in `config/settings_schema.json` (with transl
 | checkbox | `enable_pricing_policy` | Enable Pricing Policy | default `false`. Info: Shows a "Comp value" link with a popup under the price on product pages. Only appears when the product has a compare-at price. |
 | text | `pricing_policy_title` | Popup heading | **no default**. Info: Leave blank to use the translated "Pricing Policy" text for each language. `"visible_if": "{{ settings.enable_pricing_policy }}"` |
 | richtext | `pricing_policy_content` | Popup content | default: `<p><strong>Comparable Value</strong></p><p>Comp value represents the price that we, or other retailers, have offered for the product or the estimated market price for comparable products elsewhere. As prices often fluctuate, we cannot guarantee that the comp value price reflects the prevailing market price at any given time.</p>` and `visible_if` as above |
+| text_alignment | `pricing_policy_alignment` | Alignment | Shopify's built-in `text_alignment` type (left / center / right icon buttons), default `left`, no info text. Aligns the popup heading and content. `visible_if` as above. Placed right after Popup content. |
 
 ### Rules
 - Show the trigger and popup only when the feature is enabled **and** the product has a compare-at price greater than the price.
@@ -98,7 +99,7 @@ Next to the other popups (outside the main layout), render the popup:
   <modal-dialog id="{{ pricing_policy_modal_id }}" class="product-popup-modal pricing-policy-modal">
     <div role="dialog" aria-label="{{ pricing_policy_title | escape }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
       <button id="ModalClose-PricingPolicy-{{ section.id }}" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
-      <div class="product-popup-modal__content-info">
+      <div class="product-popup-modal__content-info pricing-policy-modal__info--{{ settings.pricing_policy_alignment | default: 'left' }}">
         <h2 class="h2">{{ pricing_policy_title }}</h2>
         <div class="rte">{{ settings.pricing_policy_content }}</div>
       </div>
@@ -179,6 +180,20 @@ Product cards render the same snippet without `pricing_policy_modal`, so on card
 .pricing-policy-modal .rte > :last-child { margin-bottom: 0; }
 .pricing-policy-modal .rte strong { font-weight: 700; color: #0e1b4d; }
 
+/* Popup heading + content alignment (Theme settings > Pricing Policy > Alignment) */
+.pricing-policy-modal .pricing-policy-modal__info--left,
+.pricing-policy-modal .pricing-policy-modal__info--left > .h2,
+.pricing-policy-modal .pricing-policy-modal__info--left .rte,
+.pricing-policy-modal .pricing-policy-modal__info--left .rte * { text-align: left; }
+.pricing-policy-modal .pricing-policy-modal__info--center,
+.pricing-policy-modal .pricing-policy-modal__info--center > .h2,
+.pricing-policy-modal .pricing-policy-modal__info--center .rte,
+.pricing-policy-modal .pricing-policy-modal__info--center .rte * { text-align: center; }
+.pricing-policy-modal .pricing-policy-modal__info--right,
+.pricing-policy-modal .pricing-policy-modal__info--right > .h2,
+.pricing-policy-modal .pricing-policy-modal__info--right .rte,
+.pricing-policy-modal .pricing-policy-modal__info--right .rte * { text-align: right; }
+
 /* Smooth open/close (no jump) */
 .pricing-policy-modal { transition: opacity 0.3s ease, visibility 0s linear 0.3s, z-index 0s linear 0.3s; }
 .pricing-policy-modal[open] { transition: opacity 0.3s ease, visibility 0s linear 0s, z-index 0s linear 0s; }
@@ -242,7 +257,7 @@ If the theme has locale files not in this list, translate the two strings for th
 ## Feature 3: Price style + Sale badge (product page and product cards)
 
 Design:
-- **Product page**: the price is bold (30px on desktop and mobile, weight 700) in the price color. When on sale, the crossed-out compare-at price (24px) sits to its right on the same line, normal weight (400), 2px line-through, in the compare-at price color, baselines aligned. The Sale badge sits to the right of the two prices, vertically centered. `Comp value ⓘ` (12px, compare-at color) goes on its own line below the prices; its horizontal position comes from the Price block's **Comp value alignment** setting (Feature 4).
+- **Product page**: the price is bold (30px on desktop and mobile, weight 700) in the price color. When on sale, the crossed-out compare-at price (24px) sits to its right on the same line, normal weight (400), 2px line-through, in the compare-at price color, baselines aligned. The Sale badge sits to the right of the two prices, vertically centered. `Comp value ⓘ` (12px, compare-at color) goes on its own line below the prices; when the link shows, it sits right under the compare-at price, which shrinks to 18px (Feature 4).
 - **Product cards**: same idea, smaller: sale price 22px bold, compare-at price 15px normal weight to its right, vertically centered. No "Comp value" on cards.
 - **Sale badge**: solid red rectangle `#EB001B` with white "Sale" text, small corner radius (design: 53×31px, radius 5px, text ~16px semibold). Used on the product page and on product cards (both badge spots in `card-product.liquid`).
 
@@ -289,7 +304,7 @@ Add to the theme's custom stylesheet that loads after `base.css` (e.g. `assets/c
 }
 
 /* Product page, on sale: price + compare-at side by side (same size), Sale badge on the right,
-   "Comp value" on its own line below (position: Price block > Comp value alignment).
+   "Comp value" on its own line below (placed under the compare-at price by the Feature 4 rules).
    The wrappers become display: contents so the prices, badges and Comp value link share one grid. */
 .product__info-wrapper .price.price--on-sale {
   display: grid; grid-template-columns: auto auto; grid-auto-columns: auto;
@@ -307,7 +322,7 @@ Add to the theme's custom stylesheet that loads after `base.css` (e.g. `assets/c
 .product__info-wrapper .price.price--on-sale .pricing-policy__opener { grid-row: 2; grid-column: 1; justify-self: start; margin-top: -0.4rem; width: 0; white-space: nowrap; /* must not widen the price column */ }
 .product__info-wrapper .price.price--on-sale .unit-price { grid-row: 3; grid-column: 1 / -1; }
 ```
-(The Comp value alignment rules for center/right are in Feature 4.)
+(The rules that put "Comp value" under the compare-at price are in Feature 4.)
 ```css
 
 /* Sale badge (Theme settings > Badges: background + text color) */
@@ -338,73 +353,40 @@ If the theme's product info wrapper isn't `.product__info-wrapper`, use its own 
 
 After setup, tell me to check **Theme settings → Badges → Corner radius** is `5px` (a store that already saved another value keeps it until changed in the Theme Editor).
 
-## Feature 4: "Comp value" alignment (product page Price block)
+## Feature 4: "Comp value" position (product page, fixed — no setting)
 
-In the Theme Editor, the product page **Price** block has no settings. Add a **Comp value alignment** select (Left / Center / Right, default **Right**) to it. It sets where the `Comp value ⓘ` link goes and, for Left/Right, which price shrinks to 18px. The Sale badge and tax note don't move.
-- **Left**: the main (sale) price stays **30px** with `Comp value ⓘ` right under it (no gap, a two-line stack); the compare-at price stays **24px** to its right; then the badge. Stack, compare-at price and badge are vertically centered.
-- **Center**: main price **30px**, compare-at **24px** on one line; `Comp value ⓘ` centered under both prices together.
-- **Right** (design `comp-value-right.svg`): main price **30px**; to its right the compare-at price at **18px** with `Comp value ⓘ` right under it (no gap); then the badge. All vertically centered.
-- With no "Comp value" link (feature off / not on sale): one line, main price 30px + compare-at 24px, whatever the setting.
+The `Comp value ⓘ` link always sits **right under the compare-at price** (design `comp-value-right.svg`). There is **no** alignment option: the product page **Price** block keeps no settings. If the theme already has a "Comp value alignment" (`alignment`) setting on the Price block from an earlier version, remove it (schema setting, its `locales/en.default.schema.json` text under `sections.main-product.blocks.price.settings`, any `price-block--left/center/right` class and CSS, and on the dev theme only any saved `"alignment"` value on `price` blocks in `templates/*.json`).
+- Layout when the link shows: main price **30px**; to its right the compare-at price at **18px** with `Comp value ⓘ` right under it (no gap, a two-line stack); then the badge. All vertically centered. The tax note doesn't move.
+- With no "Comp value" link (feature off / not on sale): one line, main price 30px + compare-at 24px.
 
 **`snippets/price.liquid`**: add a class to the outer `.price` div when the link is rendered (same condition as the link), right after the `price--show-badge` line:
 ```liquid
   {%- if pricing_policy_modal != blank and settings.enable_pricing_policy and compare_at_price > price %} price--has-comp-value{% endif -%}">
 ```
 
-**`sections/main-product.liquid`** schema, `price` block:
+**`sections/main-product.liquid`**: the `price` block schema stays without settings:
 ```json
 {
   "type": "price",
   "name": "t:sections.main-product.blocks.price.name",
-  "limit": 1,
-  "settings": [
-    {
-      "type": "select",
-      "id": "alignment",
-      "options": [
-        { "value": "left", "label": "t:sections.main-product.blocks.price.settings.alignment.options__1.label" },
-        { "value": "center", "label": "t:sections.main-product.blocks.price.settings.alignment.options__2.label" },
-        { "value": "right", "label": "t:sections.main-product.blocks.price.settings.alignment.options__3.label" }
-      ],
-      "default": "right",
-      "label": "t:sections.main-product.blocks.price.settings.alignment.label",
-      "info": "t:sections.main-product.blocks.price.settings.alignment.info"
-    }
-  ]
+  "limit": 1
 }
 ```
-Add English text in `locales/en.default.schema.json` under `sections.main-product.blocks.price` (the main-product one, not featured-product): `"settings": { "alignment": { "label": "Comp value alignment", "info": "Position of the \"Comp value\" link under the prices: Left = under the price, Center = between both prices, Right = under the compare-at price.", "options__1": { "label": "Left" }, "options__2": { "label": "Center" }, "options__3": { "label": "Right" } } }`.
-
-In the `when 'price'` render code, add the class to the price wrapper only (the `#price-{{ section.id }}` div; its classes survive variant changes because only its innerHTML is replaced). Do **not** add it to the tax/shipping note:
+In the `when 'price'` render code, add the `price-block` class to the price wrapper only (the `#price-{{ section.id }}` div; its classes survive variant changes because only its innerHTML is replaced). Do **not** add it to the tax/shipping note:
 ```liquid
-<div class="no-js-hidden price-block price-block--{{ block.settings.alignment | default: 'right' }}" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+<div class="no-js-hidden price-block" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
 ```
 
 CSS (custom stylesheet, after the Feature 3 rules):
 ```css
-/* Center: price 30px + compare-at 24px, "Comp value" centered under both */
-.product__info-wrapper .price-block--center .price.price--on-sale .pricing-policy__opener { grid-column: 1 / span 2; justify-self: center; width: auto; }
-
-/* Left / Right: the price on that side becomes a two-line stack (price + "Comp value" right under it);
-   Right: compare-at 18px; Left: price 30px, compare-at 24px. Price, stack and badge are vertically centered. */
-.product__info-wrapper .price-block--left .price.price--has-comp-value,
-.product__info-wrapper .price-block--right .price.price--has-comp-value { align-items: center; }
-.product__info-wrapper .price-block--left .price.price--has-comp-value .pricing-policy__opener,
-.product__info-wrapper .price-block--right .price.price--has-comp-value .pricing-policy__opener { width: auto; margin-top: -2px; align-self: start; }
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price__badge-sale,
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price__badge-sold-out,
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price__badge-sale,
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price__badge-sold-out { grid-column: 3; grid-row: 1 / span 2; margin-block: 0; }
-
-/* Right: big price | 18px compare-at over "Comp value" | badge */
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price-item--sale { grid-row: 1 / span 2; }
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price__compare .price-item--regular { font-size: 18px; text-decoration-thickness: 1px; align-self: end; }
-.product__info-wrapper .price-block--right .price.price--has-comp-value .pricing-policy__opener { grid-column: 2; }
-
-/* Left: 30px price over "Comp value" | 24px compare-at | badge */
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price-item--sale { font-size: 30px; align-self: end; }
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price__compare .price-item--regular { grid-row: 1 / span 2; }
-.product__info-wrapper .price-block--left .price.price--has-comp-value .pricing-policy__opener { grid-column: 1; }
+/* "Comp value" link shown: big price | 18px compare-at with "Comp value" right under it (no gap) | badge.
+   Price, stack and badge are vertically centered. */
+.product__info-wrapper .price-block .price.price--has-comp-value { align-items: center; }
+.product__info-wrapper .price-block .price.price--has-comp-value .price-item--sale { grid-row: 1 / span 2; }
+.product__info-wrapper .price-block .price.price--has-comp-value .price__compare .price-item--regular { font-size: 18px; text-decoration-thickness: 1px; align-self: end; }
+.product__info-wrapper .price-block .price.price--has-comp-value .pricing-policy__opener { grid-column: 2; width: auto; margin-top: -2px; align-self: start; }
+.product__info-wrapper .price-block .price.price--has-comp-value .price__badge-sale,
+.product__info-wrapper .price-block .price.price--has-comp-value .price__badge-sold-out { grid-column: 3; grid-row: 1 / span 2; margin-block: 0; }
 
 /* Product page: 15px space below the Price block (Dawn gives every info block margin: 10px 0),
    so the button/app content under it (e.g. a "Notify me when available" button) never overlaps the prices. */
@@ -420,10 +402,11 @@ If the theme's product info container isn't `.product__info-container`, use its 
 - All touched JSON files parse.
 - `shopify theme check` shows no new errors (missing-translation warnings for the `*.schema.json` files are acceptable).
 - Feature off → no "Comp value" link or popup markup on the product page.
+- Theme settings → Pricing Policy → Alignment (after Popup content, left / center / right icon buttons) aligns both the popup heading and the content; default Left.
 - Feature on + variant with compare-at price → link shows on the line under the two prices, icon after the text, same color as the compare-at price, popup opens/closes smoothly, page doesn't shift.
 - Product page: price big and bold; compare-at price on the same line to its right at the same size, normal weight, struck through; Sale badge to the right, red with white text, vertically centered; "Comp value" on the line below.
 - Product cards: bold sale price + smaller compare-at price on its right, red Sale badge.
-- Product page → Price block → Comp value alignment: Left = 30px price with "Comp value" under it + 24px compare-at; Center = 30px price + 24px compare-at, "Comp value" centered under both; Right = 30px price + 18px compare-at with "Comp value" under it; badge vertically centered. No link → one line, both 24px. Layout stays after switching variants.
+- Product page "Comp value" position: 30px price + 18px compare-at with "Comp value" right under the compare-at price; badge vertically centered. No link → one line, 30px price + 24px compare-at. Layout stays after switching variants. The Price block has no "Comp value alignment" setting in the Theme Editor.
 - Theme settings → Badges: "Sale badge background" and "Sale badge text" change the badge on the product page and cards; no `sale_badge_color_scheme` left in Liquid files.
 - Switching to a variant without a compare-at price hides the link.
 - Price colors change when the three color settings are changed, and the store looks unchanged with the defaults.

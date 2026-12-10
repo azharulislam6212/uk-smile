@@ -21,9 +21,7 @@
         },
         "price": {
           "type": "price",
-          "settings": {
-            "alignment": "right"
-          }
+          "settings": {}
         },
         "629dcd9c-001d-4602-bdc4-ee2fca07367a": {
           "type": "methods",

@@ -311,6 +311,9 @@
         },
         "pricing_policy_content": {
           "label": "Popup content"
+        },
+        "pricing_policy_alignment": {
+          "label": "Alignment"
         }
       }
     },
@@ -1594,22 +1597,7 @@
           "name": "Title"
         },
         "price": {
-          "name": "Price",
-          "settings": {
-            "alignment": {
-              "label": "Comp value alignment",
-              "info": "Position of the \"Comp value\" link under the prices: Left = under the price, Center = between both prices, Right = under the compare-at price.",
-              "options__1": {
-                "label": "Left"
-              },
-              "options__2": {
-                "label": "Center"
-              },
-              "options__3": {
-                "label": "Right"
-              }
-            }
-          }
+          "name": "Price"
         },
         "quantity_selector": {
           "name": "Quantity selector"

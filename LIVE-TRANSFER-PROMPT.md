@@ -8,7 +8,7 @@ Copy everything below the line into Claude Code, opened in an **empty new folder
 
 ---
 
-I want to move four finished features (Price color + Pricing Policy "Comp value" popup + new Price style & red Sale badge with color settings + "Comp value" alignment option) to my store's **live theme** without breaking anything. The full spec and code are in `PRICE-FEATURES-PROMPT.md` (I'll give you its path). Follow these steps exactly and ask me before any step that changes the store.
+I want to move four finished features (Price color + Pricing Policy "Comp value" popup + new Price style & red Sale badge with color settings + "Comp value" fixed under the compare-at price) to my store's **live theme** without breaking anything. The full spec and code are in `PRICE-FEATURES-PROMPT.md` (I'll give you its path). Follow these steps exactly and ask me before any step that changes the store.
 
 ## Safety rules (must follow)
 - **Never push to the live theme directly.** Work on a copy, I preview it, then I publish.
@@ -33,14 +33,14 @@ Implement all four features exactly as described in `PRICE-FEATURES-PROMPT.md`, 
 
 | File | Change |
 |---|---|
-| `config/settings_schema.json` | "Price color" header + 3 color settings in Colors; new "Pricing Policy" group; Badges: replace `sale_badge_color_scheme` with `sale_badge_background` + `sale_badge_text` colors, corner radius step 1 |
+| `config/settings_schema.json` | "Price color" header + 3 color settings in Colors; new "Pricing Policy" group (enable, heading, content, popup text alignment); Badges: replace `sale_badge_color_scheme` with `sale_badge_background` + `sale_badge_text` colors, corner radius step 1 |
 | `locales/en.default.schema.json` | English labels for the new settings |
 | `layout/theme.liquid` (+ every other layout with `--badge-corner-radius`) | 3 price color variables (theme.liquid) + 2 sale badge variables (all layouts) in `:root` |
 | `assets/custom.css` (or wherever price colors are hardcoded) | remove hardcoded price colors, add the 3 color rules, price layout/size + Sale badge styles (Feature 3) |
 | `assets/component-price.css` | Comp value link, popup (centered 732px card, 25% black overlay, navy text — design Pop-up.svg), and smooth animation styles |
 | `snippets/price.liquid` | `pricing_policy_modal` parameter; `price--has-comp-value` class on `.price` when the link shows; `.price__compare` wrapper around the compare-at price with the "Comp value" trigger under it; Sale badge uses `badge--sale` |
 | `snippets/card-product.liquid` | both Sale badges use `badge--sale` instead of `color-{{ settings.sale_badge_color_scheme }}` |
-| `sections/main-product.liquid` | show/hide logic at top, pass modal id to price snippet, popup markup; Price block "Comp value alignment" setting + `price-block--*` class on the price wrapper (Feature 4) |
+| `sections/main-product.liquid` | show/hide logic at top, pass modal id to price snippet, popup markup; `price-block` class on the price wrapper, Price block has **no** settings (Feature 4; remove any old "Comp value alignment" setting) |
 | `locales/*.json` (storefront, all languages) | `comp_value` and `pricing_policy` under `products.product.price` |
 
 Important for the live store:
@@ -62,12 +62,12 @@ Then give me the preview link (`shopify theme list` or the share URL from the pu
 ## Step 5: I test the preview
 Give me this checklist:
 1. In the duplicate's Theme Editor → Theme settings → **Colors** → "Price color": change each color and check the product page / collection prices.
-2. Theme settings → **Pricing Policy**: turn on "Enable Pricing Policy", check the heading and content fields appear, save.
+2. Theme settings → **Pricing Policy**: turn on "Enable Pricing Policy", check the heading, content and "Alignment" (left / center / right icon buttons) fields appear, save. Click each alignment and open the popup: heading and content both follow it.
 3. Product with a compare-at price: "Comp value ⓘ" shows on its own line under the two prices; popup opens and closes smoothly; Esc and clicking outside close it; the page doesn't shift.
 4. Variant without a compare-at price: the link disappears. Switch back: it reappears.
 4b. Product page: big bold price and the crossed-out compare-at price side by side at the same size (compare-at in normal weight, compare-at color); red Sale badge with white text to their right; "Comp value ⓘ" on the line below.
 4c. Theme settings → **Badges**: "Sale badge background" and "Sale badge text" pickers replace "Sale badge color scheme"; change them and check product page + collection cards. Set Corner radius to 5px to match the design.
-4e. Product page → click the **Price** block → **Comp value alignment**: Left = main price 30px with "Comp value" right under it, compare-at 24px; Center = main price 30px + compare-at 24px, "Comp value" centered under both; Right = main price 30px, compare-at 18px with "Comp value" right under it. Badge stays vertically centered. Switch variants; the layout must stay.
+4e. Product page with "Comp value" showing: main price 30px, compare-at 18px with "Comp value" right under it, badge vertically centered. Switch variants; the layout must stay. The **Price** block in the Theme Editor has no "Comp value alignment" option.
 4d. Collection / home product cards: bold sale price, smaller compare-at price on its right, red Sale badge.
 4f. Sold-out product (or variant) on the product page: "Sold out" shows as a solid badge (Sold out badge color scheme) next to the prices, vertically centered, same size as the Sale badge.
 4g. Click "Comp value": a dark see-through overlay (25% black) covers the page and the popup opens in the **middle of the screen** (desktop and mobile): white card, rounded corners, navy "Pricing Policy" title, content below, bold X top right. X, Esc and clicking the overlay close it.
@@ -85,7 +85,7 @@ When I confirm everything works, explain the two options and let me choose:
 After going live, remind me to:
 - Set Theme settings → Badges → **Corner radius to 5px** (the live store keeps its saved value, e.g. 30px, because settings_data is not pushed) and check the Sale badge colors.
 - Set Theme settings → Colors → Price color → **Compare-at price** to `#686868` (grey, per design; it also colors the "Comp value" link). The new default only applies if the live store has never saved this color.
-- **Comp value alignment** defaults to **Right** on every product template. Only a template where someone already picked Left/Center in the Theme Editor keeps that choice; change it back to Right there if needed.
+- "Comp value" is always under the compare-at price (no alignment option). If a live product template still has an old saved `"alignment"` value on its Price block, it is ignored; it disappears the next time that template is saved in the Theme Editor.
 - Turn on **Enable Pricing Policy** and set the price colors in the live Theme Editor if they were set only on the duplicate (settings live in `settings_data.json`, which we did not push). With option A they come along automatically.
 - Translate the popup's rich text content with Shopify **Translate & Adapt** if needed (locale files only cover "Comp value" and the heading).
 - Keep the backup theme for a few days before deleting it.

@@ -226,6 +226,26 @@
   color: #0e1b4d;
 }
 
+/* Popup heading + content alignment (Theme settings > Pricing Policy > Alignment) */
+.pricing-policy-modal .pricing-policy-modal__info--left,
+.pricing-policy-modal .pricing-policy-modal__info--left > .h2,
+.pricing-policy-modal .pricing-policy-modal__info--left .rte,
+.pricing-policy-modal .pricing-policy-modal__info--left .rte * {
+  text-align: left;
+}
+.pricing-policy-modal .pricing-policy-modal__info--center,
+.pricing-policy-modal .pricing-policy-modal__info--center > .h2,
+.pricing-policy-modal .pricing-policy-modal__info--center .rte,
+.pricing-policy-modal .pricing-policy-modal__info--center .rte * {
+  text-align: center;
+}
+.pricing-policy-modal .pricing-policy-modal__info--right,
+.pricing-policy-modal .pricing-policy-modal__info--right > .h2,
+.pricing-policy-modal .pricing-policy-modal__info--right .rte,
+.pricing-policy-modal .pricing-policy-modal__info--right .rte * {
+  text-align: right;
+}
+
 /* Pricing Policy popup: smooth open/close */
 .pricing-policy-modal {
   transition: opacity 0.3s ease, visibility 0s linear 0.3s, z-index 0s linear 0.3s;

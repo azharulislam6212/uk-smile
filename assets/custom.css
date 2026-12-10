@@ -1173,7 +1173,7 @@ li.list-payment__item img {
 }
 
 /* Product page, on sale: price + compare-at side by side (same size), Sale badge on the right,
-   "Comp value" on its own line below (position: Price block > Comp value alignment) */
+   "Comp value" on its own line below (placed under the compare-at price by the rules after this) */
 .product__info-wrapper .price.price--on-sale {
   display: grid;
   grid-template-columns: auto auto;
@@ -1215,58 +1215,30 @@ li.list-payment__item img {
   width: 0; /* "Comp value" must not widen the price column */
   white-space: nowrap;
 }
-/* Comp value alignment: Center = both prices 24px, "Comp value" centered under both */
-.product__info-wrapper .price-block--center .price.price--on-sale .pricing-policy__opener {
-  grid-column: 1 / span 2;
-  justify-self: center;
-  width: auto;
-}
-
-/* Comp value alignment: Left / Right = the price on that side becomes a two-line
-   stack (price + "Comp value" right under it, no gap). Right: compare-at 18px; Left: both 24px.
+/* "Comp value" link shown: big price | 18px compare-at with "Comp value" right under it (no gap) | badge.
    Price, stack and badge are vertically centered. */
-.product__info-wrapper .price-block--left .price.price--has-comp-value,
-.product__info-wrapper .price-block--right .price.price--has-comp-value {
+.product__info-wrapper .price-block .price.price--has-comp-value {
   align-items: center;
 }
-.product__info-wrapper .price-block--left .price.price--has-comp-value .pricing-policy__opener,
-.product__info-wrapper .price-block--right .price.price--has-comp-value .pricing-policy__opener {
-  width: auto;
-  margin-top: -2px;
-  align-self: start;
-}
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price__badge-sale,
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price__badge-sold-out,
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price__badge-sale,
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price__badge-sold-out {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-  margin-block: 0;
-}
-
-/* Right: big price | 18px compare-at over "Comp value" | badge */
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price-item--sale {
+.product__info-wrapper .price-block .price.price--has-comp-value .price-item--sale {
   grid-row: 1 / span 2;
 }
-.product__info-wrapper .price-block--right .price.price--has-comp-value .price__compare .price-item--regular {
+.product__info-wrapper .price-block .price.price--has-comp-value .price__compare .price-item--regular {
   font-size: 18px;
   text-decoration-thickness: 1px;
   align-self: end;
 }
-.product__info-wrapper .price-block--right .price.price--has-comp-value .pricing-policy__opener {
+.product__info-wrapper .price-block .price.price--has-comp-value .pricing-policy__opener {
   grid-column: 2;
+  width: auto;
+  margin-top: -2px;
+  align-self: start;
 }
-
-/* Left: 30px price over "Comp value" | 24px compare-at | badge */
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price-item--sale {
-  font-size: 30px;
-  align-self: end;
-}
-.product__info-wrapper .price-block--left .price.price--has-comp-value .price__compare .price-item--regular {
+.product__info-wrapper .price-block .price.price--has-comp-value .price__badge-sale,
+.product__info-wrapper .price-block .price.price--has-comp-value .price__badge-sold-out {
+  grid-column: 3;
   grid-row: 1 / span 2;
-}
-.product__info-wrapper .price-block--left .price.price--has-comp-value .pricing-policy__opener {
-  grid-column: 1;
+  margin-block: 0;
 }
 .product__info-wrapper .price.price--on-sale .unit-price {
   grid-row: 3;
