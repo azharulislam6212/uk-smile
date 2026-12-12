@@ -55,8 +55,9 @@ Add a new group **Pricing Policy** in `config/settings_schema.json` (with transl
 |---|---|---|---|
 | checkbox | `enable_pricing_policy` | Enable Pricing Policy | default `false`. Info: Shows a "Comp value" link with a popup under the price on product pages. Only appears when the product has a compare-at price. |
 | text | `pricing_policy_title` | Popup heading | **no default**. Info: Leave blank to use the translated "Pricing Policy" text for each language. `"visible_if": "{{ settings.enable_pricing_policy }}"` |
-| richtext | `pricing_policy_content` | Popup content | default: `<p><strong>Comparable Value</strong></p><p>Comp value represents the price that we, or other retailers, have offered for the product or the estimated market price for comparable products elsewhere. As prices often fluctuate, we cannot guarantee that the comp value price reflects the prevailing market price at any given time.</p>` and `visible_if` as above |
-| text_alignment | `pricing_policy_alignment` | Alignment | Shopify's built-in `text_alignment` type (left / center / right icon buttons), default `left`, no info text. Aligns the popup heading and content. `visible_if` as above. Placed right after Popup content. |
+| text | `pricing_policy_subheading` | Popup subheading | default `Comparable Value`. Info: Shown under the heading. Leave blank to hide. `visible_if` as above. Placed right after Popup heading. |
+| richtext | `pricing_policy_content` | Popup content | default (no "Comparable Value" line — that is now the subheading default): `<p>Comp value represents the price that we, or other retailers, have offered for the product or the estimated market price for comparable products elsewhere. As prices often fluctuate, we cannot guarantee that the comp value price reflects the prevailing market price at any given time.</p>` and `visible_if` as above |
+| text_alignment | `pricing_policy_alignment` | Content alignment | Shopify's built-in `text_alignment` type (left / center / right icon buttons), default `left`. Info: Aligns the popup content only. The heading and subheading stay left aligned. Aligns **only the popup content** (rich text); heading and subheading are always left. `visible_if` as above. Placed right after Popup content. |
 
 ### Rules
 - Show the trigger and popup only when the feature is enabled **and** the product has a compare-at price greater than the price.
@@ -99,9 +100,12 @@ Next to the other popups (outside the main layout), render the popup:
   <modal-dialog id="{{ pricing_policy_modal_id }}" class="product-popup-modal pricing-policy-modal">
     <div role="dialog" aria-label="{{ pricing_policy_title | escape }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
       <button id="ModalClose-PricingPolicy-{{ section.id }}" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
-      <div class="product-popup-modal__content-info pricing-policy-modal__info--{{ settings.pricing_policy_alignment | default: 'left' }}">
+      <div class="product-popup-modal__content-info">
         <h2 class="h2">{{ pricing_policy_title }}</h2>
-        <div class="rte">{{ settings.pricing_policy_content }}</div>
+        {%- if settings.pricing_policy_subheading != blank -%}
+          <p class="pricing-policy-modal__subheading">{{ settings.pricing_policy_subheading }}</p>
+        {%- endif -%}
+        <div class="rte pricing-policy-modal__content--{{ settings.pricing_policy_alignment | default: 'left' }}">{{ settings.pricing_policy_content }}</div>
       </div>
     </div>
   </modal-dialog>
@@ -171,7 +175,7 @@ Product cards render the same snippet without `pricing_policy_modal`, so on card
 .pricing-policy-modal .product-popup-modal__toggle:hover { color: #0e1b4d; opacity: 0.7; }
 .pricing-policy-modal .product-popup-modal__content-info { padding-right: 0; }
 .pricing-policy-modal .product-popup-modal__content-info > .h2 {
-  margin: 0 0 25px; font-family: var(--font-body-family); font-size: 16px; font-weight: 700;
+  margin: 0 0 32px; font-family: var(--font-body-family); font-size: 16px; font-weight: 700;
   line-height: 25px; letter-spacing: 0; color: #0e1b4d;
 }
 .pricing-policy-modal .rte,
@@ -180,19 +184,25 @@ Product cards render the same snippet without `pricing_policy_modal`, so on card
 .pricing-policy-modal .rte > :last-child { margin-bottom: 0; }
 .pricing-policy-modal .rte strong { font-weight: 700; color: #0e1b4d; }
 
-/* Popup heading + content alignment (Theme settings > Pricing Policy > Alignment) */
-.pricing-policy-modal .pricing-policy-modal__info--left,
-.pricing-policy-modal .pricing-policy-modal__info--left > .h2,
-.pricing-policy-modal .pricing-policy-modal__info--left .rte,
-.pricing-policy-modal .pricing-policy-modal__info--left .rte * { text-align: left; }
-.pricing-policy-modal .pricing-policy-modal__info--center,
-.pricing-policy-modal .pricing-policy-modal__info--center > .h2,
-.pricing-policy-modal .pricing-policy-modal__info--center .rte,
-.pricing-policy-modal .pricing-policy-modal__info--center .rte * { text-align: center; }
-.pricing-policy-modal .pricing-policy-modal__info--right,
-.pricing-policy-modal .pricing-policy-modal__info--right > .h2,
-.pricing-policy-modal .pricing-policy-modal__info--right .rte,
-.pricing-policy-modal .pricing-policy-modal__info--right .rte * { text-align: right; }
+/* Popup subheading: under the heading, before the content (only rendered when filled in).
+   Same 16px bold as the heading; 32px space below heading and below subheading */
+.pricing-policy-modal .pricing-policy-modal__subheading {
+  margin: 0 0 32px; font-family: var(--font-body-family); font-size: 16px; font-weight: 700;
+  line-height: 25px; letter-spacing: 0; color: #0e1b4d;
+}
+
+/* Heading + subheading always stay left aligned */
+.pricing-policy-modal .product-popup-modal__content-info,
+.pricing-policy-modal .product-popup-modal__content-info > .h2,
+.pricing-policy-modal .pricing-policy-modal__subheading { text-align: left; }
+
+/* Popup content alignment only (Theme settings > Pricing Policy > Content alignment) */
+.pricing-policy-modal .pricing-policy-modal__content--left,
+.pricing-policy-modal .pricing-policy-modal__content--left * { text-align: left; }
+.pricing-policy-modal .pricing-policy-modal__content--center,
+.pricing-policy-modal .pricing-policy-modal__content--center * { text-align: center; }
+.pricing-policy-modal .pricing-policy-modal__content--right,
+.pricing-policy-modal .pricing-policy-modal__content--right * { text-align: right; }
 
 /* Smooth open/close (no jump) */
 .pricing-policy-modal { transition: opacity 0.3s ease, visibility 0s linear 0.3s, z-index 0s linear 0.3s; }
@@ -402,7 +412,8 @@ If the theme's product info container isn't `.product__info-container`, use its 
 - All touched JSON files parse.
 - `shopify theme check` shows no new errors (missing-translation warnings for the `*.schema.json` files are acceptable).
 - Feature off → no "Comp value" link or popup markup on the product page.
-- Theme settings → Pricing Policy → Alignment (after Popup content, left / center / right icon buttons) aligns both the popup heading and the content; default Left.
+- Theme settings → Pricing Policy → Popup subheading (after Popup heading): plain text shown under the heading, default "Comparable Value"; hidden when blank. Heading and subheading are both 16px bold navy with 32px space below each. The "Comparable Value" line was removed from the Popup content default so it doesn't show twice.
+- Theme settings → Pricing Policy → Content alignment (after Popup content, left / center / right icon buttons) aligns **only the popup content**; the heading and subheading always stay left. Default Left.
 - Feature on + variant with compare-at price → link shows on the line under the two prices, icon after the text, same color as the compare-at price, popup opens/closes smoothly, page doesn't shift.
 - Product page: price big and bold; compare-at price on the same line to its right at the same size, normal weight, struck through; Sale badge to the right, red with white text, vertically centered; "Comp value" on the line below.
 - Product cards: bold sale price + smaller compare-at price on its right, red Sale badge.

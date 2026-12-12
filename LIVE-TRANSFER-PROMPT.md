@@ -33,7 +33,7 @@ Implement all four features exactly as described in `PRICE-FEATURES-PROMPT.md`, 
 
 | File | Change |
 |---|---|
-| `config/settings_schema.json` | "Price color" header + 3 color settings in Colors; new "Pricing Policy" group (enable, heading, content, popup text alignment); Badges: replace `sale_badge_color_scheme` with `sale_badge_background` + `sale_badge_text` colors, corner radius step 1 |
+| `config/settings_schema.json` | "Price color" header + 3 color settings in Colors; new "Pricing Policy" group (enable, heading, subheading, content, content alignment); Badges: replace `sale_badge_color_scheme` with `sale_badge_background` + `sale_badge_text` colors, corner radius step 1 |
 | `locales/en.default.schema.json` | English labels for the new settings |
 | `layout/theme.liquid` (+ every other layout with `--badge-corner-radius`) | 3 price color variables (theme.liquid) + 2 sale badge variables (all layouts) in `:root` |
 | `assets/custom.css` (or wherever price colors are hardcoded) | remove hardcoded price colors, add the 3 color rules, price layout/size + Sale badge styles (Feature 3) |
@@ -62,7 +62,7 @@ Then give me the preview link (`shopify theme list` or the share URL from the pu
 ## Step 5: I test the preview
 Give me this checklist:
 1. In the duplicate's Theme Editor → Theme settings → **Colors** → "Price color": change each color and check the product page / collection prices.
-2. Theme settings → **Pricing Policy**: turn on "Enable Pricing Policy", check the heading, content and "Alignment" (left / center / right icon buttons) fields appear, save. Click each alignment and open the popup: heading and content both follow it.
+2. Theme settings → **Pricing Policy**: turn on "Enable Pricing Policy", check the heading, subheading, content and "Content alignment" (left / center / right icon buttons) fields appear, save. The subheading shows "Comparable Value" by default under the heading (heading and subheading both 16px bold, 32px space below each), and the content no longer repeats it; clear the subheading: it disappears. Click each alignment and open the popup: only the content follows it, the heading and subheading stay left.
 3. Product with a compare-at price: "Comp value ⓘ" shows on its own line under the two prices; popup opens and closes smoothly; Esc and clicking outside close it; the page doesn't shift.
 4. Variant without a compare-at price: the link disappears. Switch back: it reappears.
 4b. Product page: big bold price and the crossed-out compare-at price side by side at the same size (compare-at in normal weight, compare-at color); red Sale badge with white text to their right; "Comp value ⓘ" on the line below.
@@ -87,5 +87,6 @@ After going live, remind me to:
 - Set Theme settings → Colors → Price color → **Compare-at price** to `#686868` (grey, per design; it also colors the "Comp value" link). The new default only applies if the live store has never saved this color.
 - "Comp value" is always under the compare-at price (no alignment option). If a live product template still has an old saved `"alignment"` value on its Price block, it is ignored; it disappears the next time that template is saved in the Theme Editor.
 - Turn on **Enable Pricing Policy** and set the price colors in the live Theme Editor if they were set only on the duplicate (settings live in `settings_data.json`, which we did not push). With option A they come along automatically.
+- If the live store has already saved its own Popup content that starts with a bold "Comparable Value" line, delete that line in the Theme Editor (the subheading now shows it), or "Comparable Value" appears twice.
 - Translate the popup's rich text content with Shopify **Translate & Adapt** if needed (locale files only cover "Comp value" and the heading).
 - Keep the backup theme for a few days before deleting it.

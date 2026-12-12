@@ -196,7 +196,7 @@
 }
 
 .pricing-policy-modal .product-popup-modal__content-info > .h2 {
-  margin: 0 0 25px;
+  margin: 0 0 32px;
   font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 700;
@@ -226,23 +226,36 @@
   color: #0e1b4d;
 }
 
-/* Popup heading + content alignment (Theme settings > Pricing Policy > Alignment) */
-.pricing-policy-modal .pricing-policy-modal__info--left,
-.pricing-policy-modal .pricing-policy-modal__info--left > .h2,
-.pricing-policy-modal .pricing-policy-modal__info--left .rte,
-.pricing-policy-modal .pricing-policy-modal__info--left .rte * {
+/* Popup subheading: sits under the heading, before the content; same 16px bold
+   as the heading, 32px space below each */
+.pricing-policy-modal .pricing-policy-modal__subheading {
+  margin: 0 0 32px;
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: 0;
+  color: #0e1b4d;
+}
+
+/* Heading + subheading always stay left aligned */
+.pricing-policy-modal .product-popup-modal__content-info,
+.pricing-policy-modal .product-popup-modal__content-info > .h2,
+.pricing-policy-modal .pricing-policy-modal__subheading {
   text-align: left;
 }
-.pricing-policy-modal .pricing-policy-modal__info--center,
-.pricing-policy-modal .pricing-policy-modal__info--center > .h2,
-.pricing-policy-modal .pricing-policy-modal__info--center .rte,
-.pricing-policy-modal .pricing-policy-modal__info--center .rte * {
+
+/* Popup content alignment only (Theme settings > Pricing Policy > Content alignment) */
+.pricing-policy-modal .pricing-policy-modal__content--left,
+.pricing-policy-modal .pricing-policy-modal__content--left * {
+  text-align: left;
+}
+.pricing-policy-modal .pricing-policy-modal__content--center,
+.pricing-policy-modal .pricing-policy-modal__content--center * {
   text-align: center;
 }
-.pricing-policy-modal .pricing-policy-modal__info--right,
-.pricing-policy-modal .pricing-policy-modal__info--right > .h2,
-.pricing-policy-modal .pricing-policy-modal__info--right .rte,
-.pricing-policy-modal .pricing-policy-modal__info--right .rte * {
+.pricing-policy-modal .pricing-policy-modal__content--right,
+.pricing-policy-modal .pricing-policy-modal__content--right * {
   text-align: right;
 }
 

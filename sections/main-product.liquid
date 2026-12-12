@@ -872,9 +872,12 @@ You can learn more about this (and learn how to cleanly revert these changes) at
     <modal-dialog id="{{ pricing_policy_modal_id }}" class="product-popup-modal pricing-policy-modal">
       <div role="dialog" aria-label="{{ pricing_policy_title | escape }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
         <button id="ModalClose-PricingPolicy-{{ section.id }}" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
-        <div class="product-popup-modal__content-info pricing-policy-modal__info--{{ settings.pricing_policy_alignment | default: 'left' }}">
+        <div class="product-popup-modal__content-info">
           <h2 class="h2">{{ pricing_policy_title }}</h2>
-          <div class="rte">{{ settings.pricing_policy_content }}</div>
+          {%- if settings.pricing_policy_subheading != blank -%}
+            <p class="pricing-policy-modal__subheading">{{ settings.pricing_policy_subheading }}</p>
+          {%- endif -%}
+          <div class="rte pricing-policy-modal__content--{{ settings.pricing_policy_alignment | default: 'left' }}">{{ settings.pricing_policy_content }}</div>
         </div>
       </div>
     </modal-dialog>
