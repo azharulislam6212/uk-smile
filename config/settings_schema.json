@@ -1169,7 +1169,7 @@
         "id": "enable_pricing_policy",
         "label": "t:settings_schema.pricing_policy.settings.enable_pricing_policy.label",
         "info": "t:settings_schema.pricing_policy.settings.enable_pricing_policy.info",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
@@ -1194,10 +1194,28 @@
         "visible_if": "{{ settings.enable_pricing_policy }}"
       },
       {
-        "type": "text_alignment",
+        "type": "select",
         "id": "pricing_policy_alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "t:settings_schema.pricing_policy.settings.pricing_policy_alignment.options__1.label"
+          },
+          {
+            "value": "center",
+            "label": "t:settings_schema.pricing_policy.settings.pricing_policy_alignment.options__2.label"
+          },
+          {
+            "value": "right",
+            "label": "t:settings_schema.pricing_policy.settings.pricing_policy_alignment.options__3.label"
+          },
+          {
+            "value": "justify",
+            "label": "t:settings_schema.pricing_policy.settings.pricing_policy_alignment.options__4.label"
+          }
+        ],
         "label": "t:settings_schema.pricing_policy.settings.pricing_policy_alignment.label",
-        "default": "left",
+        "default": "justify",
         "visible_if": "{{ settings.enable_pricing_policy }}"
       }
     ]

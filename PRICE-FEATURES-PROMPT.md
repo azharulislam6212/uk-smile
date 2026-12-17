@@ -53,11 +53,11 @@ Add a new group **Pricing Policy** in `config/settings_schema.json` (with transl
 
 | type | id | Label | Notes |
 |---|---|---|---|
-| checkbox | `enable_pricing_policy` | Enable Pricing Policy | default `false`. Info: Shows a "Comp value" link with a popup under the price on product pages. Only appears when the product has a compare-at price. |
+| checkbox | `enable_pricing_policy` | Enable Pricing Policy | default `true` (on by default). Info: Shows a "Comp value" link with a popup under the price on product pages. Only appears when the product has a compare-at price. |
 | text | `pricing_policy_title` | Popup heading | **no default**. Info: Leave blank to use the translated "Pricing Policy" text for each language. `"visible_if": "{{ settings.enable_pricing_policy }}"` |
 | text | `pricing_policy_subheading` | Popup subheading | default `Comparable Value`. Info: Shown under the heading. Leave blank to hide. `visible_if` as above. Placed right after Popup heading. |
 | richtext | `pricing_policy_content` | Popup content | default (no "Comparable Value" line — that is now the subheading default): `<p>Comp value represents the price that we, or other retailers, have offered for the product or the estimated market price for comparable products elsewhere. As prices often fluctuate, we cannot guarantee that the comp value price reflects the prevailing market price at any given time.</p>` and `visible_if` as above |
-| text_alignment | `pricing_policy_alignment` | Content alignment | Shopify's built-in `text_alignment` type (left / center / right icon buttons), default `left`. Info: Aligns the popup content only. The heading and subheading stay left aligned. Aligns **only the popup content** (rich text); heading and subheading are always left. `visible_if` as above. Placed right after Popup content. |
+| select | `pricing_policy_alignment` | Content alignment | 4 options: `left` Left, `center` Center, `right` Right, `justify` Justify; default `justify`. Use `select`, **not** `text_alignment`: Shopify's `text_alignment` type only supports left / center / right. Option labels: `options__1.label` to `options__4.label` in `locales/en.default.schema.json`. Info: Aligns the popup content only. The heading and subheading stay left aligned. Aligns **only the popup content** (rich text); heading and subheading are always left. `visible_if` as above. Placed right after Popup content. |
 
 ### Rules
 - Show the trigger and popup only when the feature is enabled **and** the product has a compare-at price greater than the price.
@@ -105,7 +105,7 @@ Next to the other popups (outside the main layout), render the popup:
         {%- if settings.pricing_policy_subheading != blank -%}
           <p class="pricing-policy-modal__subheading">{{ settings.pricing_policy_subheading }}</p>
         {%- endif -%}
-        <div class="rte pricing-policy-modal__content--{{ settings.pricing_policy_alignment | default: 'left' }}">{{ settings.pricing_policy_content }}</div>
+        <div class="rte pricing-policy-modal__content--{{ settings.pricing_policy_alignment | default: 'justify' }}">{{ settings.pricing_policy_content }}</div>
       </div>
     </div>
   </modal-dialog>
@@ -203,6 +203,8 @@ Product cards render the same snippet without `pricing_policy_modal`, so on card
 .pricing-policy-modal .pricing-policy-modal__content--center * { text-align: center; }
 .pricing-policy-modal .pricing-policy-modal__content--right,
 .pricing-policy-modal .pricing-policy-modal__content--right * { text-align: right; }
+.pricing-policy-modal .pricing-policy-modal__content--justify,
+.pricing-policy-modal .pricing-policy-modal__content--justify * { text-align: justify; }
 
 /* Smooth open/close (no jump) */
 .pricing-policy-modal { transition: opacity 0.3s ease, visibility 0s linear 0.3s, z-index 0s linear 0.3s; }
@@ -413,7 +415,7 @@ If the theme's product info container isn't `.product__info-container`, use its 
 - `shopify theme check` shows no new errors (missing-translation warnings for the `*.schema.json` files are acceptable).
 - Feature off → no "Comp value" link or popup markup on the product page.
 - Theme settings → Pricing Policy → Popup subheading (after Popup heading): plain text shown under the heading, default "Comparable Value"; hidden when blank. Heading and subheading are both 16px bold navy with 32px space below each. The "Comparable Value" line was removed from the Popup content default so it doesn't show twice.
-- Theme settings → Pricing Policy → Content alignment (after Popup content, left / center / right icon buttons) aligns **only the popup content**; the heading and subheading always stay left. Default Left.
+- Theme settings → Pricing Policy → Content alignment (after Popup content: Left / Center / Right / Justify) aligns **only the popup content**; the heading and subheading always stay left. Default Justify. "Enable Pricing Policy" is on by default.
 - Feature on + variant with compare-at price → link shows on the line under the two prices, icon after the text, same color as the compare-at price, popup opens/closes smoothly, page doesn't shift.
 - Product page: price big and bold; compare-at price on the same line to its right at the same size, normal weight, struck through; Sale badge to the right, red with white text, vertically centered; "Comp value" on the line below.
 - Product cards: bold sale price + smaller compare-at price on its right, red Sale badge.

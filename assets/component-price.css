@@ -258,6 +258,10 @@
 .pricing-policy-modal .pricing-policy-modal__content--right * {
   text-align: right;
 }
+.pricing-policy-modal .pricing-policy-modal__content--justify,
+.pricing-policy-modal .pricing-policy-modal__content--justify * {
+  text-align: justify;
+}
 
 /* Pricing Policy popup: smooth open/close */
 .pricing-policy-modal {

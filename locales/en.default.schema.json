@@ -318,7 +318,19 @@
         },
         "pricing_policy_alignment": {
           "label": "Content alignment",
-          "info": "Aligns the popup content only. The heading and subheading stay left aligned."
+          "info": "Aligns the popup content only. The heading and subheading stay left aligned.",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Center"
+          },
+          "options__3": {
+            "label": "Right"
+          },
+          "options__4": {
+            "label": "Justify"
+          }
         }
       }
     },
